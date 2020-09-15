@@ -7,7 +7,7 @@
 
  * Building embedded linux
 
-   * [Building the kernel]
+   * [Building the kernel](https://github.com/zangman/de10-nano/wiki/building_kernel)
 
    * [Building the Kernel](https://github.com/zangman/de10-nano/wiki/building_kernel)
 
