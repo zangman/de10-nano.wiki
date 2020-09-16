@@ -115,15 +115,7 @@ If it makes any complaints about `bc` not found or `flex` not found, install tha
 
 The kernel gets compiled in about 5-10 mins on my Virtualbox Debian, but YMMV.
 
-Once the compilation is complete, you now have a compressed Linux kernel image. Now we can proceed to the other two parts:
-
-[Building rootfs](#)
-
-[Building preloader](#)
-
-[Building bootloader with bootscript](#)
-
-[Putting it all together in an SD Card image](#)
+Once the compilation is complete, you now have a compressed Linux kernel image.
 
 # References
 
