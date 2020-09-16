@@ -1,4 +1,3 @@
-# Building Embedded Linux
 ## Summary
 We will look into building a fully functional embedded linux OS for the DE10-Nano. There are several images available online, but what's the fun in that eh? :smile: It's more fun to build our own linux OS from scratch. What's more, once you go through this guide, you will realize that it's not that hard and you can choose your own flavour of linux, as long as it support for ARM devices. In our case, we'll be building it for Debian.
 
