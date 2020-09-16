@@ -3,7 +3,7 @@
  * [Introduction to SoCs](https://github.com/zangman/de10-nano/wiki/Introduction-to-SoCs)
  * [Introduction to DE10-Nano](https://github.com/zangman/de10-nano/wiki/Introduction-to-DE10-Nano)
  * [Setting up the development environment](https://github.com/zangman/de10-nano/wiki/development_environment)
- * Building embedded linux
+ * [Building embedded linux](https://github.com/zangman/de10-nano/wiki/Building-Embedded-Linux)
    * [Building the Kernel](https://github.com/zangman/de10-nano/wiki/building_kernel)
    * [Building the bootloader (U-Boot)](https://github.com/zangman/de10-nano/wiki/building_uboot)
    * Building the rootfs
