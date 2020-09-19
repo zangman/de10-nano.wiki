@@ -141,8 +141,12 @@ While still in the `chroot` environment, let's do some setup so that our rootfs 
 * **Install any other packages** - You can install any other packages you need as well:
 
   ```bash
-  apt install net-tools
+  apt install net-tools build-essential device-tree-compiler
   ```
+  > **Explanation**: 
+  >  * net-tools makes the `ifconfig` command available.
+  >  * build-essential install `gcc` and allows you to compile programs on the DE10-Nano.
+  >  * device-tree-compiler is needed to compile the device tree when flashing the FPGA directly from the HPS.
 
 ## Clean up
 
