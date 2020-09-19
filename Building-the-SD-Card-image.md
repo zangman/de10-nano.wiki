@@ -19,6 +19,7 @@
   - [Writing to SD Card](#writing-to-sd-card)
     - [Writing in Linux](#writing-in-linux)
     - [Writing in Windows](#writing-in-windows)
+- [References](#references)
 - [Appendix](#appendix)
   - [Scripts to automate the SD Card creation](#scripts-to-automate-the-sd-card-creation)
   - [Note on the DE0 Device Tree](#note-on-the-de0-device-tree)
@@ -386,11 +387,55 @@ If, like me, your SD Card reader is attached to your laptop and not available as
 
 You can transfer the file either by creating a shared folder to transfer between virtualbox and the host windows system or by uploading it to Google Drive and then downloading in windows.
 
+## References
+
+[Building embedded linux for the Terasic DE10-Nano](https://bitlog.it/20170820_building_embedded_linux_for_the_terasic_de10-nano.html) - A large part of this page has been taken from here.
+
 ## Appendix
 
 ### Scripts to automate the SD Card creation
 
+It is possible to automate all the steps above with a simple shell script. If you are interested in doing this, you can look at [this example](https://github.com/zangman/de10-nano/blob/master/scripts/create_disk.sh) which shows how to do it. One thing to note is that since `fdisk` is a dialogue based utility, it's a bit trickier to automate. So I chose to use `sfdisk` which is also installed along with `fdisk` to do it. It takes a [template file](https://github.com/zangman/de10-nano/blob/master/scripts/sdcard_template) to copy from.
+
+This [stackoverflow link](https://superuser.com/questions/332252/how-to-create-and-format-a-partition-using-a-bash-script) has more details on how to automate both `fdisk` and `sfdisk`.
+
 ### Note on the DE0 Device Tree
+
+You might be wondering why we're using the DE0's device tree and not the DE10's. Short answer - it's complicated.
+
+Let's back up a bit about what the device tree does and why we need it. The device tree provides information to the kernel about various parameters for the hardware devices on the board (UART, I2C, etc) along with information on which device driver to use.
+
+Device trees for specific boards, such as the DE10-Nano, are provided by the vendors and are submitted via a pull request in 2 locations:
+
+* The official Linux kernel sources ([linux](https://github.com/torvalds/linux))
+* The official U-Boot sources ([u-boot](https://github.com/u-boot/u-boot))
+
+However, in the case of the DE10-Nano, there are some additional customisations, drivers etc made by Altera/Intel in their own forks of the sources. These are available here:
+
+* Altera Linux kernel sources ([linux-socfpga](https://github.com/altera-opensource/linux-socfpga))
+* Altera U-Boot sources ([u-boot-socfpga](https://github.com/altera-opensource/u-boot-socfpga))
+
+The device tree source files (dts) are generally submitted to both Linux and U-Boot. However, as it turns out, for the Altera devices, both of them are not in sync.
+
+But what is not in sync? The device trees for the DE10-Nano? Why does it matter?
+
+_Sigh_, this needs more explanation.
+
+Typically, the way the device trees are structured for each board, there are 3 prominent files:
+
+1. The board's device tree source file (Ex: `socfpga_cyclone5_de0_nano_soc.dts`)
+2. Cyclone5 device tree source include file (viz., `socfpga_cyclone5.dtsi`) which the above file depends on.
+3. Socfpga device tree source include file (viz., `socfpga.dtsi`) which the file in #2 depends on.
+
+The way it stands right now, the DE10-Nano has a device tree available in U-Boot sources (`socfpga_cyclone5_de10_nano.dts`), but not in the Linux sources. You could use the device tree for the DE10-Nano from `u-boot-socfpga` and it will work fine to boot linux. However, there are some additional changes that were added to `socfpga.dtsi` in the kernel sources which are more recent (Ex: the bridge from FPGA to HPS was added). But there is no DE10-Nano device tree in the linux sources.
+
+I gave the DE0 device tree a try from the Linux kernel and it worked fine. So I decided to stick with it for now. Perhaps in the future someone will clean this mess up and then we can use the DE10-Nano device tree and all will be well.
+
+The alternative is to copy the DE10 device tree from U-Boot into the linux sources, maintain my own branch and modify it to work with the board. Totally acceptable (and perhaps better) option. But for me, this was easier so I decided to stick with it.
+
+I hope that helps explain this.
+
+
 
 
 
