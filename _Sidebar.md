@@ -15,4 +15,4 @@
  * [Basics of the Device Tree](https://github.com/zangman/de10-nano/wiki/device_tree) - WIP
  * Flashing the FPGA:
    * On reboot - TODO
-   * [From Linux](https://github.com/zangman/de10-nano/wiki/flash_fpga_from_linux)
+   * [From Linux](https://github.com/zangman/de10-nano/wiki/Flash-FPGA-from-HPS-(running-Linux))
