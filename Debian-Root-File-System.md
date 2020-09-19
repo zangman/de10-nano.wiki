@@ -64,6 +64,11 @@ This will take about 5 minutes to complete.
 ## Configuration
 
 While still in the `chroot` environment, let's do some setup so that our rootfs is more convenient to use.
+* **Ugh, where's vim?** - Vim is my preferred editor, so I'll install it first before I do anything else. If you're comfortable using nano as the editor, then you can skip this.
+
+  ```bash
+  apt install vim
+  ```
 
 * **Hostname** - Change the name to be different from the current host distro in `/etc/hostname`. I call mine `de10-nano`.
 
@@ -136,7 +141,7 @@ While still in the `chroot` environment, let's do some setup so that our rootfs 
 * **Install any other packages** - You can install any other packages you need as well:
 
   ```bash
-  apt install vim net-tools
+  apt install net-tools
   ```
 
 ## Clean up
