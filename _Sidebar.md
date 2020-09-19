@@ -11,7 +11,7 @@
        * [Debian (preferred)](https://github.com/zangman/de10-nano/wiki/Debian-Root-File-System)
        * Buildroot - TODO
    * [Yocto Linux](https://github.com/zangman/de10-nano/wiki/Yocto-Linux)
- * [Creating the SD Card Image](https://github.com/zangman/de10-nano/wiki/building_sdcard_image)
+ * [Creating the SD Card Image](https://github.com/zangman/de10-nano/wiki/Building-the-SD-Card-image)
  * [Basics of the Device Tree](https://github.com/zangman/de10-nano/wiki/device_tree) - WIP
  * Flashing the FPGA:
    * On reboot - TODO
