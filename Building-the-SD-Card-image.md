@@ -16,7 +16,7 @@ There are several ways to build a bootable image. Rocketboards has a [python scr
 
 ## Steps
 
-### Create the SD Card image file and partitions
+### Create the SD Card image file
 
 Let's create a folder in which we'll create our SD card image:
 
@@ -41,4 +41,10 @@ sudo losetup --show -f sdcard.img
 
 This should output the loopback device. You should see something like `/dev/loop0`.
 
-Now let's partition this disk drive.
+### Partitioning the drive
+
+To partition the file, we're going to use `fdisk`:
+
+```bash
+sudo fdisk /dev/loop0
+```
