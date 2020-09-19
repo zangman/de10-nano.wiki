@@ -305,7 +305,7 @@ sudo mount /dev/loop0p1 fat
 sudo cp ../linux-socfpga/arch/arm/boot/zImage fat
 
 # Copy the de0 device tree.
-sudo cp ../linux-socfpga/arch/arm/boot/dts/socfpga_cyclone5_de0_nano_soc.dtb
+sudo cp ../linux-socfpga/arch/arm/boot/dts/socfpga_cyclone5_de0_nano_soc.dtb fat
 
 # Create the extlinux config file for the bootloader.
 echo "LABEL Linux Default" > extlinux.conf
