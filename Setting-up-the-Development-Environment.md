@@ -35,6 +35,8 @@ Proceed to the next step after you have a working Debian install. If you are usi
 
 Typically Debian doesn't setup sudo for you and I prefer to use sudo rather than run commands as a root user. This guide assumes sudo is already enabled and setup, but if not [Google is your friend](https://www.google.com/search?q=debian+setup+sudo).
 
+You can also choose not to use sudo. Simply run the command `su` to become root and run the command without `sudo`.
+
 ## Quartus Download and Install
 
 The following software is needed. All the tools are free, but you will need to create an account on Intel's website before you can download.
