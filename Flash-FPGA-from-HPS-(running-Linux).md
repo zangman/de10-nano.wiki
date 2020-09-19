@@ -75,7 +75,7 @@ Using `ssh` or the serial terminal, log onto the DE10-Nano and create a new file
 	fragment@0 {
     	target-path = "/soc/base_fpga_region";
         __overlay__ {
-	        #address-cells = <1>;
+	     #address-cells = <1>;
             #size-cells = <1>;
             firmware-name = "blink.rbf";
         };
