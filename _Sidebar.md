@@ -2,7 +2,7 @@
 
  * [Introduction to SoCs](https://github.com/zangman/de10-nano/wiki/Introduction-to-SoCs)
  * [Introduction to DE10-Nano](https://github.com/zangman/de10-nano/wiki/Introduction-to-DE10-Nano)
- * [Setting up the development environment](https://github.com/zangman/de10-nano/wiki/development_environment)
+ * [Setting up the development environment](https://github.com/zangman/de10-nano/wiki/Setting-up-the-Development-Environment)
  * [Building Embedded Linux](https://github.com/zangman/de10-nano/wiki/Building-Embedded-Linux)
    * Full Custom
      * [Building the Universal Bootloader (U-Boot)](https://github.com/zangman/de10-nano/wiki/Building-the-Universal-Bootloader-(U-Boot))
