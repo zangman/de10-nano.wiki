@@ -98,7 +98,7 @@ While still in the `chroot` environment, let's do some setup so that our rootfs 
   dpkg-reconfigure locales
   ```
 
-* **Ethernet** - To get the ethernet on the DE10-Nano working, we need to add the following to the file`/etc/network/interfaces`. This will enable DHCP:
+* **Ethernet** - To get the ethernet on the DE10-Nano working, we need to add the following to the file`/etc/network/interfaces` under the line that says `source-directory /etc/network/interfaces.d`. This will enable DHCP:
 
   ```bash
   auto lo eth0
