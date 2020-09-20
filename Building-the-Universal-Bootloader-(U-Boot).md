@@ -207,7 +207,6 @@ Modify this to add the U-Boot environment variable `ethaddr` as shown below. Don
         "pxefile_addr_r=0x02200000\0" \
         "ramdisk_addr_r=0x02300000\0" \
         "socfpga_legacy_reset_compat=1\0" \
-        // Add the mac address.
         "ethaddr=56:6b:20:e9:4a:47\0" \
         BOOTENV
 
