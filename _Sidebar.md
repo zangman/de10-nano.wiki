@@ -1,5 +1,7 @@
 # Contents
 
+## Getting Started
+
  * [Introduction to SoCs](https://github.com/zangman/de10-nano/wiki/Introduction-to-SoCs)
  * [Introduction to DE10-Nano](https://github.com/zangman/de10-nano/wiki/Introduction-to-DE10-Nano)
  * [Setting up the development environment](https://github.com/zangman/de10-nano/wiki/Setting-up-the-Development-Environment)
