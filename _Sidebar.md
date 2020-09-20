@@ -20,7 +20,7 @@
  * [Yocto Linux](https://github.com/zangman/de10-nano/wiki/Yocto-Linux)
 
 ## Flashing the FPGA from SD Card
-   * On Boot Up
+   * [On Boot Up](https://github.com/zangman/de10-nano/wiki/Flash-FPGA-On-Boot-Up) - WIP
    * [From Linux](https://github.com/zangman/de10-nano/wiki/Flash-FPGA-from-HPS-(running-Linux))
 
 ## HPS and FPGA communication
