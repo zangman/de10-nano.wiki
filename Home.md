@@ -30,3 +30,6 @@ This document assumes no knowledge of SoCs. However, it requires a few things fo
  * **DE10-Nano**: Obviously you need the DE10-Nano board. Most prominent electronics retailers stock it (digikey, mouser, element14) or you can purchase it directly from the Terasic website. Please don't purchase knock-offs or cheap alternatives. FPGA programming is hard enough and there are a million things that can go wrong.
  * **Beginner's knowledge of FPGAs** - While there is some FPGA programming involved, this guide does not teach you the basics of FPGAs, HDLs etc. There are several resources available online.
  * **Intermediate knowledge of Linux**: Linux will be the preferred OS for this guide. You should be able to navigate the terminal and know at least the basic commands of the shell.
+ * **Serial UART**: To see the bootloader commands, we will need to have a serial console like `PuTTy` or `minicom` available and also connect our DE10-Nano using the USB port.
+ * **Connected to LAN**: We will need the device connected to LAN so that we can ssh to it from our host computer.
+
