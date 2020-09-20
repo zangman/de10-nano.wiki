@@ -12,7 +12,6 @@
  * Building the RootFS
    * [Debian (preferred)](https://github.com/zangman/de10-nano/wiki/Debian-Root-File-System)
    * Buildroot - TODO
- * [Configuring the Device Tree](https://github.com/zangman/de10-nano/wiki/Configuring-the-Device-Tree)     
  * [Creating the SD Card Image](https://github.com/zangman/de10-nano/wiki/Building-the-SD-Card-image)
  * [Basics of the Device Tree](https://github.com/zangman/de10-nano/wiki/Device-Trees-and-Device-Tree-Overlays) - WIP
 
