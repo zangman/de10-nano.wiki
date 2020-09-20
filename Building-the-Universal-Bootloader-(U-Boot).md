@@ -6,8 +6,15 @@
 - [Steps](#steps)
   - [Getting the sources](#getting-the-sources)
   - [Configuring](#configuring)
+    - [Part 1 - Customizing the bootloader for the DE10-Nano](#part-1---customizing-the-bootloader-for-the-de10-nano)
+      - [Creating a new branch](#creating-a-new-branch)
+      - [Configure U-Boot to flash FPGA automatically at boot time](#configure-u-boot-to-flash-fpga-automatically-at-boot-time)
+      - [Asssign a permanent mac address to the ethernet device](#asssign-a-permanent-mac-address-to-the-ethernet-device)
+    - [Part 2 - Finish the configuration](#part-2---finish-the-configuration)
   - [Building](#building)
 - [References](#references)
+- [Appendix](#appendix)
+  - [Setting the mac address at boot time](#setting-the-mac-address-at-boot-time)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
