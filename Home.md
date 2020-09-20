@@ -10,7 +10,7 @@
 
 ### I spotted a mistake!
 
-Please let me know! Either raise an issue or submit a pull request and I will greatly appreciate it!
+Please let me know! Either raise an [issue](https://github.com/zangman/de10-nano/issues) or submit a [pull request](https://github.com/zangman/de10-nano/pulls) and I will greatly appreciate it!
 
 ## Getting further help
 
