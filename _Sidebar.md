@@ -21,5 +21,9 @@
 
 ## Flashing the FPGA from SD Card
    * On Boot Up
-     * [Configuring the Device Tree](https://github.com/zangman/de10-nano/wiki/Configuring-the-Device-Tree)
    * [From Linux](https://github.com/zangman/de10-nano/wiki/Flash-FPGA-from-HPS-(running-Linux))
+
+## HPS and FPGA communication
+ * Creating the design - TODO
+ * [Configuring the Device Tree](https://github.com/zangman/de10-nano/wiki/Configuring-the-Device-Tree)
+ * Flashing the design - TODO
