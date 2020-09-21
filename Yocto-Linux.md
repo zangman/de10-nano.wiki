@@ -181,8 +181,3 @@ All the resources that were used in putting together this guide:
 [Yocto official build guide](https://www.yoctoproject.org/docs/3.1.2/brief-yoctoprojectqs/brief-yoctoprojectqs.html)
 
 [Yocto official tips and tricks](https://wiki.yoctoproject.org/wiki/TipsAndTricks/EnablingAPackageFeed)
-
-[Debian mirrors list](https://www.debian.org/mirror/list)
-
-
-
