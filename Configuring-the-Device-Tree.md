@@ -1,3 +1,15 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Summary](#summary)
+- [Steps](#steps)
+  - [Enable the FPGA bridges](#enable-the-fpga-bridges)
+  - [Generate the Device Tree Binary](#generate-the-device-tree-binary)
+  - [Copy the Device Tree Binary to the DE10-Nano](#copy-the-device-tree-binary-to-the-de10-nano)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## Summary
 Here we will make some minor changes to the device tree so that we can have the HPS and the FPGA communicate with each other. The main change we need to do is enable the FPGA bridges which are key in allowing this communication to happen. Once we enable them in the device tree, the Altera driver will kick in and allow us bi-directional communication.
 
