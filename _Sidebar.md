@@ -18,9 +18,8 @@
    * [On Boot Up](https://github.com/zangman/de10-nano/wiki/Flash-FPGA-On-Boot-Up)
 
 ## HPS and FPGA communication
- * Creating the design - TODO
  * [Configuring the Device Tree](https://github.com/zangman/de10-nano/wiki/Configuring-the-Device-Tree)
- * Flashing the design - TODO
+ * Designing and Flashing the design - TODO
 
 ## Remnants
  * [Yocto Linux](https://github.com/zangman/de10-nano/wiki/Yocto-Linux)
