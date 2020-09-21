@@ -15,7 +15,7 @@
 
 This page lists all the steps to build a Yocto based distro for de10-nano-soc. Yocto is a complete build system i.e. it generates everything needed for a fully functioning Linux system for your DE10-Nano and this includes the bootloader (U-Boot), kernel and the rootFS.
 
-**Please Note** - The steps listed on this page are from my experiments with Yocto. I've abandoned it in favour of Debian and keeping it here just for reference. The main problem when using Yocto is that the build process takes a very long time and a lot of space. The rest of the guide assumes that you are using Debian and not Yocto.
+**Please Note** - The steps listed on this page are from my experiments with Yocto. I've abandoned it in favour of Debian and keeping it here just for reference. The main problem when using Yocto is that the build process takes a very long time (4-5 hours on my virtualbox) and a lot of space (~50-100GB). The rest of the guide assumes that you are using Debian and not Yocto.
 
 ## Steps
 
