@@ -13,9 +13,6 @@
  * [Creating the SD Card Image](https://github.com/zangman/de10-nano/wiki/Building-the-SD-Card-image)
  * [Basics of the Device Tree](https://github.com/zangman/de10-nano/wiki/Device-Trees-and-Device-Tree-Overlays) - WIP
 
-## Building Embedded Linux - Yocto
- * [Yocto Linux](https://github.com/zangman/de10-nano/wiki/Yocto-Linux)
-
 ## Flashing the FPGA from SD Card
    * [On Boot Up](https://github.com/zangman/de10-nano/wiki/Flash-FPGA-On-Boot-Up) - WIP
    * [From Linux](https://github.com/zangman/de10-nano/wiki/Flash-FPGA-from-HPS-(running-Linux))
@@ -24,3 +21,6 @@
  * Creating the design - TODO
  * [Configuring the Device Tree](https://github.com/zangman/de10-nano/wiki/Configuring-the-Device-Tree)
  * Flashing the design - TODO
+
+## Remnants
+ * [Yocto Linux](https://github.com/zangman/de10-nano/wiki/Yocto-Linux)
