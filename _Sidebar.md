@@ -11,7 +11,6 @@
  * [Building the Kernel](https://github.com/zangman/de10-nano/wiki/Building-the-Kernel)
  * [Building the Debian RootFS](https://github.com/zangman/de10-nano/wiki/Debian-Root-File-System)
  * [Creating the SD Card Image](https://github.com/zangman/de10-nano/wiki/Building-the-SD-Card-image)
- * [Basics of the Device Tree](https://github.com/zangman/de10-nano/wiki/Device-Trees-and-Device-Tree-Overlays) - WIP
 
 ## Flashing the FPGA from SD Card
    * [From Linux](https://github.com/zangman/de10-nano/wiki/Flash-FPGA-from-HPS-(running-Linux))
