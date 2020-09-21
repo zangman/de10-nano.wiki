@@ -15,7 +15,7 @@
 
 ## Summary
 
-There are several flavours of rootfs to choose from. This one focuses on the Debian rootfs. This will give you an environment similar to the Rasbperry Pi OS for your DE10-Nano.
+There are several flavours of rootfs to choose from. This one focuses on the Debian rootfs. This will give you an environment similar to the Rasbperry Pi OS for your DE10-Nano. There is a small note in the Appendix about BuildRoot and Yocto if you're interested in the differences.
 
 ## Debootstrap and QEMU
 
@@ -183,4 +183,14 @@ And that completes the Debian rootfs. Be careful when extracting this as it will
 [Quck and easy bootstrap of Debian for armhf](https://blog.lazy-evaluation.net/posts/linux/debian-armhf-bootstrap.html)
 
 [Debootstrap - Linux-Sunxi](http://linux-sunxi.org/Debootstrap)
+
+## Appendix
+### BuildRoot and Yocto
+[BuildRoot](https://buildroot.org/) and [Yocto](https://www.yoctoproject.org/) are two of the most popular embedded linux generating platforms out there. No doubt you would have heard of them. They are mature and well supported and used by many device manufacturers globally. However, in this guide, I chose to go with Debian instead of either of these. And the reason for that is the target audience. Both BuildRoot and Yocto are designed to build a highly customised and restricted linux OS that the manufacturer wants to have on their device (smartwatch, router, microwave etc). And some of the benefits are:
+
+ * Optimized for tiny footprint
+ * Packages installed are restricted
+ * Well supported steps for firmware updates
+
+I wanted a general purpose OS for my DE10-Nano which is why I chose to go with Debian. But if you're doing this for work, chances are you're pretty much looking for BuildRoot or Yocto.
 
