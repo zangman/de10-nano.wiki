@@ -55,16 +55,13 @@ On SoCs, they use a similar protocol which is called an Avalon Bus (on Altera) a
 
 ## Now we can start!
 
-This basic understanding is the key to make sense of any of the resources below. I spent a lot of time trying to reach out to people, scouring the internet just to understand this. Hope it helps you get a start. I am not an expert, I am a hobbyist trying to piece this together bit by bit so some of the info may need some correction.
+This basic understanding is the key to make sense of any of the resources below. I spent a lot of time trying to reach out to people, scouring the internet just to understand this. Hope it helps you get a start. I am not an expert, I am a hobbyist trying to piece this together bit by bit so some of the info may need some correction. Use the menu on the right to go through the steps you like.
 
-I have found the following resources immensely helpful to get started:
+## Additional Resources
+I have found the following resources immensely helpful when I was getting started:
 
  * [The DE10-Nano CD-Rom](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&CategoryNo=205&No=1046&PartNo=4) - This is the most important resource as it includes the Golden Hardware Reference Design (GHRD) which is used as the starting point most times. It also includes tools which can be used to generate the starter code. Make sure you download the right revision, there is a doc for this on the [Terasic resources page](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=1046&PartNo=4).
- * [The Linux Console image](https://www.terasic.com.tw/cgi-bin/page/archive.pl?Language=English&No=1046&PartNo=4) - Also on the same page as above. I have found this works best when starting out with designs that interface with the HPS. It is not Raspbian, has an older kernel and it doesn't have a GUI. But the goal here is to work with the HPS and FPGA. If you want a mini computer, the raspberry pi is a far better option and if you want a retro gamer, just install the [Mister project](https://github.com/MiSTer-devel/Main_MiSTer/wiki) on your DE10-Nano.
+ * [RSYocto](https://github.com/robseb/rsyocto) - This is an excellent embedded linux distro that has some magical utilities that make programming the FPGA a cakewalk. I've used this and it is partly the inspiration for me to learn more on how to build my own distribution.
  * [Hello world on DE1-SOC using Platform Designer](https://www.youtube.com/watch?v=XXMeiVhjaZU&t=2268s). This was the eye opener for me and took an entire weekend the first time. Study this slowly and carefully and follow the exact same steps to get an LED working by communicating from the HPS to the FPGA. While it is for the DE1-SOC, the steps are identical to the DE10-Nano. Just copy the values from the GHRD on the CD-ROM instead of the values he uses in the video.
- * [Building embedded linux for the DE10-Nano](https://bitlog.it/20170820_building_embedded_linux_for_the_terasic_de10-nano.html) - This is another incredible resource that talks about everything end to end including the device tree and building a linux distro. I am still digesting this bit by bit, but so far it is amazing.
- * [Classroom videos on DE1-SoC](https://www.youtube.com/watch?v=sKhvMhTiuM4) - These are a series of 25 videos on the DE1-SOC which I found very helpful. I have only gone through the first 3-4 but they are quite interesting.
-
-## Final words
-
-We haven't talked about device trees and embedded linux. Reason for this is I'm not very familiar with them yet so I can't say much. As I understand it, a device tree is a way for the kernel to map the memory location to the Avalon bus so that when you write to a memory location, the FPGA gets access to it. There is information on this in the bitlog.it resource above if you want to learn more about it.
+ * [Building embedded linux for the DE10-Nano](https://bitlog.it/20170820_building_embedded_linux_for_the_terasic_de10-nano.html) - This is another incredible resource that talks about everything end to end including the device tree and building a linux distro. There are many steps which have been used and referenced directly from here.
+ * [Classroom videos on DE1-SoC](https://www.youtube.com/watch?v=sKhvMhTiuM4) - These are a series of 25 videos on the DE1-SOC which I found very helpful. I have only gone through the first 3-4 but they are quite interesting. Good if you want an introduction on how you would go about building a design on an SoC.
