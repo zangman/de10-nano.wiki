@@ -14,8 +14,8 @@
  * [Basics of the Device Tree](https://github.com/zangman/de10-nano/wiki/Device-Trees-and-Device-Tree-Overlays) - WIP
 
 ## Flashing the FPGA from SD Card
-   * [On Boot Up](https://github.com/zangman/de10-nano/wiki/Flash-FPGA-On-Boot-Up) - WIP
    * [From Linux](https://github.com/zangman/de10-nano/wiki/Flash-FPGA-from-HPS-(running-Linux))
+   * [On Boot Up](https://github.com/zangman/de10-nano/wiki/Flash-FPGA-On-Boot-Up)
 
 ## HPS and FPGA communication
  * Creating the design - TODO
