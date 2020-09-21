@@ -9,9 +9,7 @@
  * [The Basics](https://github.com/zangman/de10-nano/wiki/Building-Embedded-Linux)
  * [Building the Universal Bootloader (U-Boot)](https://github.com/zangman/de10-nano/wiki/Building-the-Universal-Bootloader-(U-Boot))
  * [Building the Kernel](https://github.com/zangman/de10-nano/wiki/Building-the-Kernel)
- * Building the RootFS
-   * [Debian (preferred)](https://github.com/zangman/de10-nano/wiki/Debian-Root-File-System)
-   * Buildroot - TODO
+ * [Building the Debian RootFS](https://github.com/zangman/de10-nano/wiki/Debian-Root-File-System)
  * [Creating the SD Card Image](https://github.com/zangman/de10-nano/wiki/Building-the-SD-Card-image)
  * [Basics of the Device Tree](https://github.com/zangman/de10-nano/wiki/Device-Trees-and-Device-Tree-Overlays) - WIP
 
