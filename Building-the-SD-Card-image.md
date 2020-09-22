@@ -370,15 +370,17 @@ The hard work is done. Now all that's left is to write the `sdcard.img` file to 
 
 If you are not using Virtualbox for your Debian OS or if you have access to the SD Card device directly in the virtual machine, then you can use the following command to write the image file directly to the SD Card.
 
+> **WARNING** - Be extremely careful with the command below. If you type the wrong device, there are no warnings, it will wipe your system clean.
+
 ```bash
 cd $DEWD
 cd sdcard
 
-# Identify your SD Card reader.
+# Identify your SD Card device.
 lsblk
 
-# Write to the correct device (Ex: /dev/mmcblk0).
-sudo dd if=sdcard.img of=/dev/mmcblk0 bs=2048
+# Write to the correct device (Ex: /dev/sdb).
+sudo dd if=sdcard.img of=/dev/sdb bs=2048
 ```
 
 #### Writing in Windows
