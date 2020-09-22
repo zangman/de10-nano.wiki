@@ -18,7 +18,7 @@
 
 ## HPS and FPGA communication
  * [Configuring the Device Tree](https://github.com/zangman/de10-nano/wiki/Configuring-the-Device-Tree)
- * Designing and Flashing the design - TODO
+ * [Designing and Flashing the design](https://github.com/zangman/de10-nano/wiki/Building-SoC-Design)
 
 ## Remnants
  * [Yocto Linux](https://github.com/zangman/de10-nano/wiki/Yocto-Linux)
