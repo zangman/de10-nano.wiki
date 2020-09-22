@@ -38,7 +38,7 @@ The first step is to download the CD-ROM. But there are different versions of th
 
 Here is a screenshot from the PDF:
 
-<insert image>
+![](images/de10_nano_revision.png)
 
 In my case, I have revision `C`. So I will download the appropriate version of the CD-ROM.
 
