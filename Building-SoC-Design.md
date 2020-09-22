@@ -42,7 +42,7 @@ Here is a screenshot from the PDF:
 
 In my case, I have revision `C`. So I will download the appropriate version of the CD-ROM.
 
-<insert image>
+![](images/cdrom.png)
 
 Download the file to our working directory. Then run the following commands to extract it:
 
@@ -76,17 +76,17 @@ quartus
 
 Click on `Open Project` and select the `.qpf` file in the GHRD that we copied:
 
-**image - quartus_open_project.png**
+![](images/quartus_open_project.png)
 
 You will see a note to upgrade IP. Click on the `Launch IP Upgrade Tool` and click on `Perform Automatic Upgrade`. Let it finish.
 
-image - quartus_ip_upgrade1
+![](images/quartus_ip_upgrade1.png)
 
-image - quartus_ip_upgrade2
+![](images/quartus_ip_upgrade2.png)
 
 If you see an error saying that you need to upgrade it in Platform Designer, ignore it. It'll get upgraded in the next step. Hit the close button.
 
-image - quartus_ip_upgrade3
+![](images/quartus_ip_upgrade3.png)
 
 #### Platform Designer
 
@@ -94,15 +94,15 @@ image - quartus_ip_upgrade3
 
 Now let's fire up Platform Designer. In older versions of Quartus, this was called QSys, so you will still see a lot of references to it online. You can access it in `Tools -> Platform Designer`. Select `soc_system.qsys` in the file open dialog.
 
-image - quartus_qsys1
+![](images/quartus_qsys1.png)
 
 It should automatically upgrade your IP Cores to the current version.
 
-image - quartus_qsys2
+![](images/quartus_qsys2.png)
 
 There are a lot of IPs you can use in the left hand menu. The GHRD already uses a number of them. We are going to create our own custom component as a replacement for the parallel IO IP called `led_pio` in the design. So the first step is to remove the `led_pio` component from the system tree. Right click on it and select remove.
 
-image - quartus_qsys3
+![](images/quartus_qsys3.png)
 
 ##### Custom component HDL code
 
@@ -170,27 +170,27 @@ Depending on your needs, you may want to explore more on the Avalon bus, but thi
 
 Back in Platform Designer, let's create a new component. Go to `File > New Component` and fill in the details:
 
-quartus_qsys_component1
+![](images/quartus_qsys_component1.png)
 
 Click on the `Files` tab and click on the button `Add File...` and select the `custom_leds.sv` file we just created. Then click on the button `Analyze Synthesis Files`. If you see any errors, don't worry about them, we'll fix them in the next step.
 
-quartus_qsys_component2
+![](images/quartus_qsys_component2.png)
 
 Click on the `Signals & Interfaces` tab at the top. We'll modify the names to match the guide at [bilogit.it](https://bitlog.it/20170820_building_embedded_linux_for_the_terasic_de10-nano.html) and assign clock and reset where missing. Here is what mine looks like when I open it:
 
-quartus_qsys_component3
+![](images/quartus_qsys_component3.png)
 
 Rename `avalon_slave` to `leds`, change the `Type` to `Conduit` and set the `Associated Reset` to `reset`:
 
-quartus_qsys_component4
+![](images/quartus_qsys_component4.png)
 
 Click on the signal `leds [8]` and change the `Signal Type` to `new_signal`. It won't be in the dropdown, you'll need to type it in.
 
-quartus_qsys_component5
+![](images/quartus_qsys_component5.png)
 
 Next rename `s0` to `avs_s0` and assign the reset:
 
-quartus_qsys_component6
+![](images/quartus_qsys_component6.png)
 
 Once done, check that there are no errors in the messages panel and click on the button `Finish...`. In the pop-up dialog, click on `Yes, Save` and that completes our custom component.
 
@@ -198,7 +198,7 @@ Once done, check that there are no errors in the messages panel and click on the
 
 We've created our IP, but haven't added it to our design yet. So let's do it now. In the Platform Designer window, you'll see the new IP we created in the `IP Catalog` panel. Double Click it to open the panel for it and click on `Finish`:
 
-quartus_qsys_component7
+![](images/quartus_qsys_component7.png)
 
 We haven't wired our IP to the Avalon bus. We'll make the following connections:
 
@@ -209,11 +209,11 @@ We haven't wired our IP to the Avalon bus. We'll make the following connections:
 
 You can click on the highlighted junctions below to make the necessary connections:
 
-quartus_qsys_component8
+![](images/quartus_qsys_component8.png)
 
 Lastly, right click the leds conduit and export it as `custom_leds_0_leds` as shown below:
 
-quartus_qsys_component9
+![](images/quartus_qsys_component9.png)
 
 ##### Generating the HDL
 
@@ -223,15 +223,15 @@ First of all, hit `Ctrl + S` to save your design. Then click on the button `Gene
 
 When you close the Platform Designer, back in Quartus, you may receive a notification to add the `.qip` to the project. We can ignore this step because we're using the GHRD since it is already added. If we started a project from scratch, we would have had to manually add it. 
 
-quartus_synthesis1
+![](images/quartus_synthesis1.png)
 
 You can verify this by changing the `Project Navigator` dropdown to `Files` and check that the `.qip` file is indeed included in the project:
 
-quartus_synthesis2
+![](images/quartus_synthesis2.png)
 
 Change the dropdown back to `Hierarchy` and double-click the main module to open our top level module. Remember we removed the `led_pio` IP and added our own IP called `custom_leds`. We need to replace it in the top level module as well.  Comment out the line that connects `led_pio_external_connection_export` and replace it with `custom_leds_0_leds_new_signal` as shown below:
 
-quartus_synthesis3
+![](images/quartus_synthesis3.png)
 
 Hit `Ctrl+S` to save and then double-click to build our design. This can take 10-15 minutes to complete.
 
