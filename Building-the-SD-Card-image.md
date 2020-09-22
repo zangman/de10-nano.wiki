@@ -380,7 +380,7 @@ cd sdcard
 lsblk
 
 # Write to the correct device (Ex: /dev/sdb).
-sudo dd if=sdcard.img of=/dev/sdb bs=2048
+sudo dd if=sdcard.img of=/dev/sdb bs=2048 status=progress
 ```
 
 #### Writing in Windows
