@@ -6,8 +6,8 @@ Flashing the FPGA on boot up is a convenient way to have your design on the FPGA
 
 Complete the following steps to generate the `.rbf` file:
 
-* Set the MSEL pins
-* Create a blink design
+* [Set the MSEL pins](https://github.com/zangman/de10-nano/wiki/Flash-FPGA-from-HPS-(running-Linux)#set-the-msel-pins)
+* [Create a blink design](https://github.com/zangman/de10-nano/wiki/Flash-FPGA-from-HPS-(running-Linux)#create-a-blink-design)
 
 ### Copy the RBF file into the FAT partition
 
