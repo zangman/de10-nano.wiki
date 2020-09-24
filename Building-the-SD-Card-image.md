@@ -437,7 +437,13 @@ The alternative is to copy the DE10 device tree from U-Boot into the linux sourc
 
 I hope that helps explain this.
 
+### Note on updating sdcard.img
+I wasted a lot of time on this, so just putting it here in case you run into the same.
 
+When experimenting with different builds of U-Boot, I was reusing the same `sdcard.img` file and simply running `dd` to overwrite the binary partition, which is `/dev/loop0p3` in our guide. However, when I did this and wrote to the SD Card it kept using the old version of the bootloader. After a lot of time debugging, it turns out the reason it wasn't updating was because `dd` doesn't wipe the entire partition. It just streams whatever you have to the destination. So the bits may get overwritten or maybe not.
 
+The solution is to wipe the partition clean before updating it. This can be done with the following command which fills it with zeros till the partition runs out of space:
 
-
+```bash
+sudo dd if=/dev/zero of=/dev/loop0p3 oflag=sync status=progress
+```
