@@ -446,5 +446,5 @@ When experimenting with different builds of U-Boot, I was reusing the same `sdca
 The solution is to wipe the partition clean before updating it. This can be done with the following command which fills it with zeros till the partition runs out of space:
 
 ```bash
-sudo dd if=/dev/zero of=/dev/loop0p3 oflag=sync status=progress
+sudo dd if=/dev/zero of=/dev/loop0p3 bs=64k oflag=sync status=progress
 ```
