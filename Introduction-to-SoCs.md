@@ -9,7 +9,7 @@
 - [Stop ranting, tell me something useful!](#stop-ranting-tell-me-something-useful)
 - [How does the HPS interact with the SoC? Can I just access some pins internally?](#how-does-the-hps-interact-with-the-soc-can-i-just-access-some-pins-internally)
 - [Now we can start!](#now-we-can-start)
-- [Final words](#final-words)
+- [Additional Resources](#additional-resources)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 

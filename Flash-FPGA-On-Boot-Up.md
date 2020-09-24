@@ -1,3 +1,14 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Summary](#summary)
+- [Steps](#steps)
+  - [Getting the RBF File](#getting-the-rbf-file)
+  - [Copy the RBF file into the FAT partition](#copy-the-rbf-file-into-the-fat-partition)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## Summary
 Flashing the FPGA on boot up is a convenient way to have your design on the FPGA every time the board powers up. Here we will go through the steps to do it. Make sure you've followed the step to [modify the U-Boot to flash the FPGA](https://github.com/zangman/de10-nano/wiki/Building-the-Universal-Bootloader-(U-Boot)#part-1---customizing-the-bootloader-for-the-de10-nano), without this, it will not work.
 

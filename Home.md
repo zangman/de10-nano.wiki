@@ -1,3 +1,16 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Absolute beginner's guide to DE10-Nano](#absolute-beginners-guide-to-de10-nano)
+  - [FAQ](#faq)
+    - [Isn't there documentation already? Why this guide?](#isnt-there-documentation-already-why-this-guide)
+    - [I spotted a mistake!](#i-spotted-a-mistake)
+  - [Getting further help](#getting-further-help)
+  - [Prerequisites](#prerequisites)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Absolute beginner's guide to DE10-Nano
 
 ## FAQ

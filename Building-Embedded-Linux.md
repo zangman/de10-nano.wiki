@@ -1,3 +1,13 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Summary](#summary)
+- [Yocto or Full Custom?](#yocto-or-full-custom)
+- [What do we need for Embedded Linux?](#what-do-we-need-for-embedded-linux)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## Summary
 We will look into building a fully functional embedded linux OS for the DE10-Nano. There are several images available online, but what's the fun in that eh? :smile: It's more fun to build our own linux OS from scratch.
 

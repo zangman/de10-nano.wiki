@@ -5,6 +5,7 @@
 - [Summary](#summary)
 - [Operating System](#operating-system)
   - [Important: Storage space](#important-storage-space)
+  - [Setting up sudo](#setting-up-sudo)
 - [Quartus Download and Install](#quartus-download-and-install)
 - [Working Directory](#working-directory)
 - [ARM Compiler](#arm-compiler)

@@ -10,6 +10,8 @@
 - [Clean up](#clean-up)
 - [Create a tarball](#create-a-tarball)
 - [References](#references)
+- [Appendix](#appendix)
+  - [BuildRoot and Yocto](#buildroot-and-yocto)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 

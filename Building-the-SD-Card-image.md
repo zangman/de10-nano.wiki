@@ -23,6 +23,7 @@
 - [Appendix](#appendix)
   - [Scripts to automate the SD Card creation](#scripts-to-automate-the-sd-card-creation)
   - [Note on the DE0 Device Tree](#note-on-the-de0-device-tree)
+  - [Note on updating sdcard.img](#note-on-updating-sdcardimg)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
