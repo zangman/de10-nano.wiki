@@ -286,7 +286,7 @@ The bootloader partition is a binary partition which needs to be written in raw 
 ```bash
 cd $DEWD
 cd sdcard
-sudo dd if=../u-boot/u-boot-with-spl.sfp of=/dev/loop0p3 bs=64k seek=0
+sudo dd if=../u-boot/u-boot-with-spl.sfp of=/dev/loop0p3 bs=64k seek=0 oflag=sync
 ```
 
 #### Kernel and Device Tree partition
