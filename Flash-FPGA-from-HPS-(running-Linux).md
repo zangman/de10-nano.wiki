@@ -61,7 +61,7 @@ scp blink.rbf root@<ipaddress>:~
 
 ### Creating the device tree overlay
 
-Device tree overlays are the way to flash an FPGA from Linux. We do this by creating an overlay for the FPGA bridge and then updating the device tree in while Linux is running.
+Device tree overlays are the way to flash an FPGA from Linux. We do this by creating an overlay for the FPGA region and then updating the device tree while Linux is running. This is not permanent, it will be reset if you reboot the system.
 
 If you look in the device tree source file in `$DEWD/u-boot/arch/arm/dts/socfpga.dtsi`, you will see that there is a node called `base_fpga_region` which is a child of the node `soc`. We will create a device tree overlay to update this particular node.
 
@@ -75,7 +75,7 @@ Using `ssh` or the serial terminal, log onto the DE10-Nano and create a new file
 	fragment@0 {
     	target-path = "/soc/base_fpga_region";
         __overlay__ {
-	     #address-cells = <1>;
+	    #address-cells = <1>;
             #size-cells = <1>;
             firmware-name = "blink.rbf";
         };
