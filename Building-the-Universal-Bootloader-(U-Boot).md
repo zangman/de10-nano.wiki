@@ -125,8 +125,10 @@ We will modify the variable `distro_bootcmd` to load the FPGA design from the FA
   BOOT_TARGET_DEVICES(BOOTENV_DEV)                                  \
   \
   "distro_bootcmd=echo Programming FPGA; " \
-    "fatload mmc 0:1 0x2000000 soc_system.rbf; " \
-    "fpga load 0 0x2000000 0x700000; " \
+    "if fatload mmc 0:1 0x2000000 soc_system.rbf; then " \
+      "echo --- Programming FPGA ---; " \
+      "fpga load 0 0x2000000 0x700000; " \
+    "fi; " \
     BOOTENV_SET_SCSI_NEED_INIT                      \
     BOOTENV_SET_NVME_NEED_INIT                                \
     BOOTENV_SET_IDE_NEED_INIT                                 \
@@ -140,7 +142,7 @@ We will modify the variable `distro_bootcmd` to load the FPGA design from the FA
 #endif
 ```
 
-Quick explanation of what we're doing here. `distro_bootcmd` sets up the commands for launching the kernel. So we're modifying this command to load the design named `soc_system.rbf` into memory address `0x2000000` and in the next step, informing to copy `0x700000` bytes from the memory location `0x2000000` into the FPGA. I don't have much idea about these magic numbers, but I've identified these numbers by looking at [this article](https://rocketboards.org/foswiki/Documentation/EmbeddedLinuxBeginnerSGuide) (Section titled "Writing the boot script") and by looking up in the source code.
+Quick explanation of what we're doing here. `distro_bootcmd` sets up the commands for launching the kernel. We're modifying this command to first check if the file `soc_system.rbf` exists. If it does then, we load the design named `soc_system.rbf` into memory address `0x2000000` and in the next step, copy `0x700000` bytes from the memory location `0x2000000` into the FPGA. I don't have much idea about these magic numbers, but I've identified these numbers by looking at [this article](https://rocketboards.org/foswiki/Documentation/EmbeddedLinuxBeginnerSGuide) (Section titled "Writing the boot script") and by looking up in the source code.
 
 After making the changes, save the file and exit. Then commit it to the branch.
 
