@@ -69,12 +69,12 @@ While still in the `chroot` environment, let's do some setup so that our rootfs 
 * **Ugh, where's vim?** - Vim is my preferred editor, so I'll install it first before I do anything else. If you're comfortable using nano as the editor, then you can skip this.
 
   ```bash
-  apt install vim
+  apt install vim -y
   ```
 
 * **Hostname** - Change the name to be different from the current host distro in `/etc/hostname`. I call mine `de10-nano`.
 
-* **Root password** - Set the root password so it is not blank.
+* **Root password** - Set the root password so it is not blank. I just set it to 'root'.
 
   ```bash
   passwd
@@ -96,7 +96,7 @@ While still in the `chroot` environment, let's do some setup so that our rootfs 
 * **Locales** - Configure and install the locales you will need. For me, this is just `en_US.UTF-8`:
 
   ```bash
-  apt install locales
+  apt install locales -y
   dpkg-reconfigure locales
   ```
 
@@ -123,7 +123,7 @@ While still in the `chroot` environment, let's do some setup so that our rootfs 
 * **Openssh-Server** - Install `openssh-server` so that you can `ssh` into the device:
 
   ```bash
-  apt install openssh-server
+  apt install openssh-server -y
   ```
 
 * **(Optional) Root login over ssh** - If you want to ssh as root, add/uncomment the following line in `/etc/ssh/sshd_config`:
@@ -137,13 +137,13 @@ While still in the `chroot` environment, let's do some setup so that our rootfs 
 * **PRNG entropy seeding speedups** - This speeds up the ssh server startup time on debian buster. See [here](http://linux-sunxi.org/Debootstrap) for more details.
 
   ```bash
-  apt install haveged
+  apt install haveged -y
   ```
 
 * **Install any other packages** - You can install any other packages you need as well:
 
   ```bash
-  apt install net-tools build-essential device-tree-compiler
+  apt install net-tools build-essential device-tree-compiler -y
   ```
   > **Explanation**: 
   >  * net-tools makes the `ifconfig` command available.
