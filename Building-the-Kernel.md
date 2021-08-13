@@ -49,7 +49,7 @@ cd linux-socfpga
 git branch -a
 
 # Use the branch you prefer.
-git checkout socfpga-5.8
+git checkout socfpga-5.12
 ```
 
 ### Configure the Kernel
