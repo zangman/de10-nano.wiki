@@ -176,6 +176,9 @@ cd rootfs
 # Don't forget the dot at the end.
 # Also has to be run as root.
 sudo tar -cjpf $DEWD/rootfs.tar.bz2 .
+
+# One level up to see the file.
+cd ..
 ```
 
 And that completes the Debian rootfs. Be careful when extracting this as it will extract everything within the same directory (without creating another directory).
