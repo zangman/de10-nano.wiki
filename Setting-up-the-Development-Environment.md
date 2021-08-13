@@ -139,7 +139,7 @@ rm gcc-arm-10.3-2021.07-x86_64-arm-none-linux-gnueabihf.tar.asc
 Set the `CROSS_COMPILE` environment variable to point to the binary location. This is to tell the kernel `Makefile` where the compiler binary is located.
 
 ```bash
-export CROSS_COMPILE=$PWD/gcc-arm-10.3-2021.07-x86_64-arm-none-linux-gnueabihf/bin/arm-none-linux-gnueabihf-
+export CROSS_COMPILE=$DEWD/gcc-arm-10.3-2021.07-x86_64-arm-none-linux-gnueabihf/bin/arm-none-linux-gnueabihf-
 ```
 
 With this step, we are done. However, if we close the current terminal or restart the machine, we will lose the `CROSS_COMPILE` environment variable and will have to set it up again. To avoid this, let's add this to `~/.bash_aliases` so that it gets set up every time we open a new shell.
@@ -149,7 +149,7 @@ Run the following commands while in the same directory:
 ```bash
 echo "" >> ~/.bash_aliases
 echo "# Cross compiler for DE10-Nano." >> ~/.bash_aliases
-echo "export CROSS_COMPILE=$PWD/gcc-arm-10.3-2021.07-x86_64-arm-none-linux-gnueabihf/bin/arm-none-linux-gnueabihf-" >> ~/.bash_aliases
+echo "export CROSS_COMPILE=$DEWD/gcc-arm-10.3-2021.07-x86_64-arm-none-linux-gnueabihf/bin/arm-none-linux-gnueabihf-" >> ~/.bash_aliases
 ```
 
 > **Did you know?**
