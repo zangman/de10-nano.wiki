@@ -68,7 +68,7 @@ cd $DEWD/u-boot
 git tag
 
 # Checkout the desired release.
-git checkout v2020.07
+git checkout v2021.07
 ```
 
 ### Configuring
@@ -87,7 +87,7 @@ These steps are optional i.e. you can skip them and your bootloader will work gr
 We want to keep our changes separate from the branch synced with the repo. So let's create a new branch:
 
 ```bash
-git checkout -b v2020.07_mine_fpga_boot_mac
+git checkout -b v2021.07_mine_fpga_boot_mac
 ```
 
 ##### Configure U-Boot to flash FPGA automatically at boot time
