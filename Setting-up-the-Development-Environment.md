@@ -157,7 +157,7 @@ echo "export CROSS_COMPILE=$PWD/gcc-linaro-7.5.0-2019.12-x86_64_arm-linux-gnueab
 > This is a very clever way of making sure the same command can be used for multiple architectures. 
 >
 > ```bash
-> $(CROSS_COMPILE)gcc
+> ${CROSS_COMPILE}gcc
 > ```
 >
 > If `CROSS_COMPILE` is not set, then it uses the system default `gcc`. If it is set, it uses the version specified by the variable.
