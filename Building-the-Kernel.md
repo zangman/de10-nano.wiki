@@ -28,7 +28,7 @@ Here we build a kernel for the DE10-Nano from scratch.
 The following packages are needed for compiling the kernel:
 
 ```bash
-sudo apt-get install libncurses-dev flex bison openssl libssl-dev dkms libelf-dev libudev-dev libpci-dev libiberty-dev autoconf bc
+sudo apt-get install libncurses-dev flex bison openssl libssl-dev dkms libelf-dev libudev-dev libpci-dev libiberty-dev libmpc-dev libgmp3-dev autoconf bc
 ```
 
 ### Download the Kernel
