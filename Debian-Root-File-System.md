@@ -7,6 +7,7 @@
 - [First Stage](#first-stage)
 - [Second Stage](#second-stage)
 - [Configuration](#configuration)
+- [(Optional) Setup WIFI](#optional-setup-wifi)
 - [Clean up](#clean-up)
 - [Create a tarball](#create-a-tarball)
 - [References](#references)

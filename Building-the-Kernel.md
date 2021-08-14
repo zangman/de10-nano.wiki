@@ -12,6 +12,7 @@
       - [Do not append version](#do-not-append-version)
       - [Enable Overlay filesystem support](#enable-overlay-filesystem-support)
       - [Enable CONFIGFS](#enable-configfs)
+      - [(Optional) Enable options for WIFI](#optional-enable-options-for-wifi)
     - [Build the Kernel image](#build-the-kernel-image)
 - [References](#references)
 
