@@ -34,15 +34,15 @@ make ARCH=arm menuconfig
 
 Search for the ralink drivers by hitting slash `/` and typing in ralink. Scroll down to find the specific drivers for your device:
 
-![](/home/ryder/myp/de10-nano.wiki/images/kernel_config_search_rt2800usb.png)
+![](images/kernel_config_search_rt2800usb.png)
 
-![](/home/ryder/myp/de10-nano.wiki/images/kernel_config_search_rt2800usb_features.png)
+![](images/kernel_config_search_rt2800usb_features.png)
 
 
 
 You can see all the dependencies for the RT5370. Follow the chain as shown here and enable everything to be compiled along with the kernel i.e. it should have an asterisk `*` and not an `M`. For this, press `Y` on the option to force it to be included in the kernel image. This is shown below:
 
-![](/home/ryder/myp/de10-nano.wiki/images/kernel_config_search_rt2800usb_rt5370_enable.png)
+![](images/kernel_config_search_rt2800usb_rt5370_enable.png)
 
 Once completed, press right and select exit on all the screens and select the option to save when it asks you.
 
