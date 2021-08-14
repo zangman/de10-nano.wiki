@@ -25,7 +25,7 @@
 * **Focused** - There are several boards by Terasic and Altera which use Cyclone V and all of them vary slightly. This guide only focuses on the DE10-Nano. If you are using a DE1 or any other Cyclone V board, a lot of the content will still be applicable. But I haven't tested it, so I don't know if it will work or not.
 
 ### Can I just get the image? I don't want to go through the guide to get Debian on my DE10-Nano.
-Sure, You can download the SD Card image from the [releases page](https://github.com/zangman/de10-nano/releases/tag/v5.8).
+Sure, You can download the SD Card image from the [releases page](https://github.com/zangman/de10-nano/releases).
 
 ### How much Linux do I need to know?
 You are expected to be comfortable using the command line in Linux. All the shell commands you will need will be provided in the guide. But the commands themselves won't be explained, you will need to learn more about them yourself.
