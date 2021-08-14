@@ -63,6 +63,7 @@ The steps from here on require the de10-nano to be connected to the internet via
 Interestingly, the required firmware for this WIFI dongle needs to be installed separately. For this, we need to install the following package on the de10-nano. This may be different if you are using a different device. Remember to ssh into the device or login with the serial port:
 
 ```bash
+apt update
 apt install firmware-ralink
 ```
 
