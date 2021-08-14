@@ -101,6 +101,10 @@ This should be enabled already, but if not, do enable it:
 
 Feel free to look through the other options and when done, press the right-arrow key until `Exit` is highlighted and press enter. Keep exiting until you get a window that asks if you want to save config. Choose yes and that will exit you out of the utility.
 
+#### (Optional) Enable options for WIFI
+
+You can set up the necessary options needed for WIFI as explained [here](https://github.com/zangman/de10-nano/wiki/%5BOptional%5D-Setting-up-Wifi#install-the-necessary-firmware). This can be done later as well.
+
 ### Build the Kernel image
 
 Now we can finally build the kernel image. Use the following command to create a kernel image called `zImage`:
