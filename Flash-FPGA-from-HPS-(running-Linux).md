@@ -168,7 +168,7 @@ root@de10-nano:/config/device-tree/overlays#
 Now we pass the name of the device tree binary to the path file and if all goes well, our LED should now blink as expected:
 
 ```bash
-echo -n "blink.dtbo" > blink/dtbo
+echo -n "blink.dtbo" > blink/path
 ```
 
 Verify that the design has been successfully applied:
