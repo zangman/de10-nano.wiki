@@ -150,6 +150,10 @@ While still in the `chroot` environment, let's do some setup so that our rootfs 
   >  * build-essential install `gcc` and allows you to compile programs on the DE10-Nano.
   >  * device-tree-compiler is needed to compile the device tree when flashing the FPGA directly from the HPS.
 
+## (Optional) Setup WIFI
+
+You can also do the necessary steps for setting up WIFI as detailed [here](https://github.com/zangman/de10-nano/wiki/%5BOptional%5D-Setting-up-Wifi#install-the-necessary-firmware). This is optional and can be done later on also if you can connect your de10-nano to the LAN.
+
 ## Clean up
 
 Run the following for some basic clean up:
