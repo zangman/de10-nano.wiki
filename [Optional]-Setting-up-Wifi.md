@@ -1,1 +1,139 @@
-# Setting Up Wifi
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [Setting Up WIFI](#setting-up-wifi)
+  - [Compile the kernel driver](#compile-the-kernel-driver)
+  - [Copy the module to the FAT partition of the SD card](#copy-the-module-to-the-fat-partition-of-the-sd-card)
+  - [Install the necessary firmware](#install-the-necessary-firmware)
+  - [Device configuration](#device-configuration)
+    - [Install wpa-supplicant](#install-wpa-supplicant)
+    - [Configure wpa-supplicant](#configure-wpa-supplicant)
+    - [Configure /etc/network/interfaces](#configure-etcnetworkinterfaces)
+    - [Enable the service](#enable-the-service)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
+# Setting Up WIFI
+
+If you've followed the steps with building Debian as shown earlier, the ethernet should work out of the box. Just plug in a LAN cable and it should work.
+
+But if you want to use a WIFI module, there are some more steps that are needed. Here we'll go through the steps to get wifi working for the RT5370 chipset and specifically this [USB Wifi module](https://www.mouser.sg/ProductDetail/Olimex-Ltd/MOD-WIFI-R5370-ANT?qs=J7x7253A5u4LBh0Sy0UYWQ==). Nothing special about it, I just bought it along with my de10-nano board and hence I'm explaining it here.
+
+If you own a different wifi module, your steps may vary a bit. But if you get it working I would appreciate it if you could document it and send a pull request to document it here for everyones benefit.
+
+## Compile the kernel driver
+
+The first step is to enable the WIFI driver in the kernel. For the RT5370 WIFI module, lets search for the ralink drivers:
+
+```bash
+cd $DEWD
+cd linux-socfpga
+make ARCH=arm menuconfig
+```
+
+Search for the ralink drivers by hitting slash `/` and typing in ralink. Scroll down to find the specific drivers for your device:
+
+![](/home/ryder/myp/de10-nano.wiki/images/kernel_config_search_rt2800usb.png)
+
+![](/home/ryder/myp/de10-nano.wiki/images/kernel_config_search_rt2800usb_features.png)
+
+
+
+You can see all the dependencies for the RT5370. Follow the chain as shown here and enable everything to be compiled along with the kernel i.e. it should have an asterisk `*` and not an `M`. For this, press `Y` on the option to force it to be included in the kernel image. This is shown below:
+
+![](/home/ryder/myp/de10-nano.wiki/images/kernel_config_search_rt2800usb_rt5370_enable.png)
+
+Once completed, press right and select exit on all the screens and select the option to save when it asks you.
+
+Back on the terminal, compile the kernel image with the following command (same as before):
+
+```bash
+make ARCH=arm LOCALVERSION=zImage -j 24
+```
+
+## Copy the module to the FAT partition of the SD card
+
+You need to replace the zImage file in the FAT partition of the SD card. You can do this either by plugging the SD card to your computer and replacing it, or using `scp` to copy it to your already running de10-nano, mounting the FAT partition and replacing the kernel image file. I think this is pretty straightforward, so won't go through it in detail.
+
+## Install the necessary firmware
+
+Interestingly, the required firmware for this WIFI dongle needs to be installed separately. For this, we need to install the following package on the de10-nano. This may be different if you are using a different device. Remember to ssh into the device or login with the serial port:
+
+```bash
+apt install firmware-ralink
+```
+
+Now we have the firmware and the drivers in place. We're not out of the woods yet, still need to configure the device.
+
+## Device configuration
+
+All the steps below require you to have an active root terminal on the de10-nano and perform them there.
+
+### Install wpa-supplicant
+
+It's supposed to work without using this, but I couldn't get it to work. So I'll just document the part with wpa-supplicant.  First, let's install it:
+
+```bash
+apt install wpasupplicant
+```
+
+### Configure wpa-supplicant
+
+Run the following command to configure wpa-supplicant:
+
+```bash
+wpa_passphrase <myssid> <mypassword> > /etc/wpa_supplicant/wpa_supplicant.conf
+```
+
+Remember to replace `<myssid>` and `<mypassword>` with the WIFI name and password for your home. I'm assuming you use WPA2.
+
+Check the config file to see it created correctly:
+
+```bash
+cat /etc/wpa_supplicant/wpa_supplicant.conf
+
+network={
+        ssid="myssid"
+        #psk="mypassword"
+        psk=1bc4ebbasdf9b365dbf3adfd12asdfbd891d8e67f3e3dfb1013bc9c3f9c8c127
+}
+
+```
+
+Copy the long string `psk` and save it somewhere. We'll use it in the next step.
+
+### Configure /etc/network/interfaces
+
+Open the interfaces file and update it as follows:
+
+```bash
+vim /etc/network/interfaces
+```
+
+```bash
+source-directory /etc/network/interfaces.d
+auto lo eth0
+allow-hotplug eth0
+iface lo inet loopback
+iface eth0 inet dhcp
+
+# Wifi config.
+allow-hotplug wlan0
+iface wlan0 inet dhcp
+  wpa-ssid myssid
+  wpa-psk 1bc4ebbasdf9b365dbf3adfd12asdfbd891d8e67f3e3dfb1013bc9c3f9c8c127
+
+```
+
+The Wifi config section in the file above ensures the wifi module is started at boot time.
+
+### Enable the service
+
+The last step is to enable the wpa_supplicant service to start at boot time. This is done with the following command:
+
+```bash
+systemctl reenable wpa_supplicant.service
+```
+
+And that's it. Hopefully if you've got the steps right, the wifi should be working now.
