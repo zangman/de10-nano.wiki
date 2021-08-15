@@ -11,6 +11,7 @@
     - [Configure wpa-supplicant](#configure-wpa-supplicant)
     - [Configure /etc/network/interfaces](#configure-etcnetworkinterfaces)
     - [Enable the service](#enable-the-service)
+  - [References](#references)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -24,7 +25,7 @@ If you own a different wifi module, your steps may vary a bit. But if you get it
 
 ## Compile the kernel driver
 
-The first step is to enable the WIFI driver in the kernel. For the RT5370 WIFI module, lets search for the ralink drivers:
+The first step is to enable the WIFI driver in the kernel. The steps listed here are taken from [this forum post](https://www.element14.com/community/community/designcenter/single-board-computers/riotboard/blog/2015/01/27/setup-mediatek-rt5370-wifi-on-riotboard-ubuntu-platform) on element14.
 
 ```bash
 cd $DEWD
@@ -32,15 +33,11 @@ cd linux-socfpga
 make ARCH=arm menuconfig
 ```
 
-Search for the ralink drivers by hitting slash `/` and typing in ralink. Scroll down to find the specific drivers for your device:
+First step is to enable mac80211 linux stack for wireless lan. This will make RT5370 drivers available in menuconfig. This can be enabled as shown in the screenshot below:
 
-![](images/kernel_config_search_rt2800usb.png)https://github.com/zangman/de10-nano/wiki/Building-the-Kernel
+![](images/kernel_config_mac80211.png)
 
-![](images/kernel_config_search_rt2800usb_features.png)
-
-
-
-You can see all the dependencies for the RT5370. Follow the chain as shown here and enable everything to be compiled along with the kernel i.e. it should have an asterisk `*` and not an `M`. For this, press `Y` on the option to force it to be included in the kernel image. This is shown below:
+Next, follow the chain as shown below and enable the option at every step to be compiled along with the kernel i.e. it should have an asterisk `*` and not an `M`. For this, press `Y` on the option to force it to be included in the kernel image. This is shown below:
 
 ![](images/kernel_config_search_rt2800usb_rt5370_enable.png)
 
