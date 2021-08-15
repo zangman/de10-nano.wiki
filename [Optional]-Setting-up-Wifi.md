@@ -34,7 +34,7 @@ make ARCH=arm menuconfig
 
 Search for the ralink drivers by hitting slash `/` and typing in ralink. Scroll down to find the specific drivers for your device:
 
-![](images/kernel_config_search_rt2800usb.png)
+![](images/kernel_config_search_rt2800usb.png)https://github.com/zangman/de10-nano/wiki/Building-the-Kernel
 
 ![](images/kernel_config_search_rt2800usb_features.png)
 
@@ -108,7 +108,7 @@ Copy the long string `psk` and save it somewhere. We'll use it in the next step.
 
 ### Configure /etc/network/interfaces
 
-Open the interfaces file and update it as follows:
+Open the interfaces file and update it as follows. Note that if you see a line saying `auto eth0`, you should replace it with `allow-hotplug eth0`. Otherwise you might see a message at bootup saying "A start job is running to raise network" which can take 5 mins.
 
 ```bash
 vim /etc/network/interfaces
@@ -117,8 +117,9 @@ vim /etc/network/interfaces
 ```bash
 source-directory /etc/network/interfaces.d
 auto lo eth0
-allow-hotplug eth0
 iface lo inet loopback
+
+allow-hotplug eth0
 iface eth0 inet dhcp
 
 # Wifi config.
