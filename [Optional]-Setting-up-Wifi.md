@@ -141,3 +141,7 @@ systemctl reenable wpa_supplicant.service
 ```
 
 And that's it. Hopefully if you've got the steps right, the wifi should be working now.
+
+## References
+
+ * [This forum post](https://www.element14.com/community/community/designcenter/single-board-computers/riotboard/blog/2015/01/27/setup-mediatek-rt5370-wifi-on-riotboard-ubuntu-platform) on element14.
