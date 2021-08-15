@@ -59,7 +59,7 @@ cd $DEWD
 git clone https://github.com/u-boot/u-boot.git
 ```
 
-List all the tags and select a release that you want to use. For this guide, I used the latest stable release `v2020.07`:
+List all the tags and select a release that you want to use. For this guide, I used the latest stable release `v2021.07`:
 
 ```bash
 cd $DEWD/u-boot
