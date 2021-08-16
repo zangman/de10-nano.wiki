@@ -11,6 +11,7 @@
     - [Configure wpa-supplicant](#configure-wpa-supplicant)
     - [Configure /etc/network/interfaces](#configure-etcnetworkinterfaces)
     - [Enable the service](#enable-the-service)
+    - [Prevent wlan0 renaming](#prevent-wlan0-renaming)
   - [References](#references)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -135,6 +136,17 @@ The last step is to enable the wpa_supplicant service to start at boot time. Thi
 
 ```bash
 systemctl reenable wpa_supplicant.service
+```
+
+### Prevent wlan0 renaming
+
+For some reason the device name of my wifi card keeps getting renamed from wlan0 to something obscure which prevents it from working. To fix this, I need to add `net.ifnames=0` to the kernel boot parameters in `extlinux.conf` as shown below:
+
+```bash
+LABEL Linux Default
+    KERNEL ../zImage
+    FDT ../socfpga_cyclone5_de0_nano_soc.dtb
+    APPEND root=/dev/mmcblk0p2 rw rootwait earlyprintk console=ttyS0,115200n8 net.ifnames=0
 ```
 
 And that's it. Hopefully if you've got the steps right, the wifi should be working now.
