@@ -116,7 +116,7 @@ mkdir -p DE10_NANO_SoC_GHRD/ip/custom_leds
 touch DE10_NANO_SoC_GHRD/ip/custom_leds/custom_leds.sv
 ```
 
-Paste the following code in the file. This code along with most of the process has been copied from [bilogit.it](https://bitlog.it/20170820_building_embedded_linux_for_the_terasic_de10-nano.html):
+Paste the following code in the file. This code along with most of the process has been copied from [bitlog.it](https://bitlog.it/20170820_building_embedded_linux_for_the_terasic_de10-nano.html):
 
 ```verilog
 module custom_leds
