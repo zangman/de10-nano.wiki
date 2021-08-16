@@ -18,6 +18,8 @@
     - [Convert file to `.rbf`](#convert-file-to-rbf)
   - [Program to interact between the HPS and the FPGA](#program-to-interact-between-the-hps-and-the-fpga)
     - [(Optional) Compiling on the DE10-Nano](#optional-compiling-on-the-de10-nano)
+- [Appendix](#appendix)
+  - [C++ Code](#c-code)
 - [References](#references)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -386,6 +388,82 @@ After it completes, if you have the `.c` and `.h` file copied over to the root f
 
 ```bash
 gcc blink_leds.c -o blink_leds
+```
+
+## Appendix
+
+### C++ Code
+
+My attempt at writing the same blink program in C++. Problem is `mmap`, `open` etc are unix functions and there's no equivalent for C++. So it's not really that different from the C code. But it is useful if we want to use some of the C++ specific features like `std::vector` etc in the future.
+
+```C++
+#include "hps_0.h"
+
+#include <iostream>
+
+#include <fcntl.h>
+#include <unistd.h>
+#include <sys/mman.h>
+
+int main(int argc, char* argv[]) {
+  if (argc != 2) {
+    std::cerr << "Missing argument on how many times to blink led." << std::endl;
+    return -1;
+  }
+  constexpr uint32_t HPS_TO_FPGA_LW_BASE = 0xFF200000;
+  constexpr uint32_t HPS_TO_FPGA_LW_SPAN = 0x0020000;
+
+  int blink_times = std::stoi(argv[1]);
+
+  int devmem_fd = open("/dev/mem", O_RDWR | O_SYNC);
+  if (devmem_fd < 0) {
+    std::cerr << "Couldn't open /dev/mem\n";
+    return -1;
+  }
+
+  auto lw_bridge_map = static_cast<uint32_t*>(mmap(
+        nullptr,
+        HPS_TO_FPGA_LW_SPAN,
+        PROT_READ | PROT_WRITE,
+        MAP_SHARED,
+        devmem_fd,
+        HPS_TO_FPGA_LW_BASE
+        ));
+
+  if (lw_bridge_map == MAP_FAILED) {
+    std::cerr << "Couldn't create mmap.\n";
+    return -2;
+  }
+
+  uint32_t* custom_led_map = lw_bridge_map + CUSTOM_LEDS_0_BASE;
+
+  for (int i=0; i<blink_times; ++i) {
+    *custom_led_map = 0xFF;
+    usleep(500000);
+    *custom_led_map = 0x00;
+    usleep(500000);
+  }
+
+  std::cout << "Done.\n";
+
+
+  int result = munmap(lw_bridge_map, HPS_TO_FPGA_LW_SPAN);
+  if(result < 0) {
+    std::cerr << "Couldn't unmmap.\n";
+    return -3;
+  }
+
+
+  close(devmem_fd);
+
+  return 0;
+}
+```
+
+Compile this code as follows:
+
+```bash
+${CROSS_COMPILE}g++ -std=c++17 blink_leds.cc -o blink_leds
 ```
 
 ## References
