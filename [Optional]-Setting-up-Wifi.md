@@ -76,7 +76,8 @@ All the steps below require you to have an active root terminal on the de10-nano
 It's supposed to work without using this, but I couldn't get it to work. So I'll just document the part with wpa-supplicant.  First, let's install it:
 
 ```bash
-apt install wpasupplicant
+apt install wireless-tools -y
+apt install wpasupplicant -y
 ```
 
 ### Configure wpa-supplicant

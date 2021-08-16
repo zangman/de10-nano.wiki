@@ -105,8 +105,9 @@ While still in the `chroot` environment, let's do some setup so that our rootfs 
 
   ```bash
   auto lo eth0
-  allow-hotplug eth0
   iface lo inet loopback
+
+  allow-hotplug eth0
   iface eth0 inet dhcp
   ```
 
