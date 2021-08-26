@@ -1,6 +1,6 @@
 ## Summary
 
-We need an adder that takes 2 numbers and returns the sum.
+Here we create a simple adder module. While the adder is quite simple, there is one important thing to take note of. We are creating a **regular** adder in verilog which would be just how you would have designed it if you were going to use it in a simple FPGA and not an SoC. This demonstrates how you can take an existing design that works in an FPGA and re-use it in an SoC. Pretty cool stuff!
 
 ## Simple Adder module
 
@@ -26,3 +26,5 @@ cd ip/simple_adder
 vim simple_adder.sv
 # Paste the code here and save
 ```
+
+This completes the adder. Use the menu on the right to go to the next section.
