@@ -24,6 +24,7 @@
 ## My First SoC - Simple Hardware Adder
  * [Introduction](https://github.com/zangman/de10-nano/wiki/Simple-Hardware-Adder:-Introduction)
  * [Initial project setup](https://github.com/zangman/de10-nano/wiki/Simple-Hardware-Adder:-Initial-Project-Setup)
+ * [Simple Adder](https://github.com/zangman/de10-nano/wiki/Simple-Hardware-Adder:-The-Adder)
 
 ## Remnants
  * [Yocto Linux](https://github.com/zangman/de10-nano/wiki/Yocto-Linux)
