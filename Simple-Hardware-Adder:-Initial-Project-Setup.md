@@ -228,9 +228,11 @@ Save the file and compile the design. If everything went right, you should not s
 
 #### Why are we doing this?
 
-Strictly speaking, you don't need to do all these edits. But it helps to make it as simple as possible to understand what is actually going on under the hood. I've found this approach helpful for my own learning and hope you will find it useful too. You can leave everything as is in the GHRD, in the platform designer as well as quartus. And it will work perfectly.
+Strictly speaking, you don't need to do all these edits. But it helps to make it as simple as possible to understand what is actually going on under the hood. I've found this approach helpful for my own learning and hope you will find it useful too. It also compiles the design much faster. For me, the original design with everything takes about 15 mins to compile. The trimmed down version takes less than 10 mins. 
 
-#### Take a backup of this project
+Of course, you can leave everything as is in the GHRD, in the platform designer as well as in quartus, and it will work perfectly.
+
+#### Create a backup of this project
 
 If everything compiles without errors, congratulations! Now you can go back to terminal and take a backup of the project. This will be useful to have as a barebones project to start with for new projects:
 
