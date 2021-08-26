@@ -26,6 +26,7 @@
  * [Initial project setup](https://github.com/zangman/de10-nano/wiki/Simple-Hardware-Adder:-Initial-Project-Setup)
  * [Simple Adder](https://github.com/zangman/de10-nano/wiki/Simple-Hardware-Adder:-The-Adder)
  * [Primer on Avalon MM](https://github.com/zangman/de10-nano/wiki/Simple-Hardware-Adder:-Primer-on-Avalon-Memory-Map-Interface)
+ * [Custom Avalon MM Components](https://github.com/zangman/de10-nano/wiki/Simple-Hardware-Adder:-Custom-Avalon-MM-Components)
 
 ## Remnants
  * [Yocto Linux](https://github.com/zangman/de10-nano/wiki/Yocto-Linux)
