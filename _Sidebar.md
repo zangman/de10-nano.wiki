@@ -22,8 +22,8 @@
  * [Designing and Flashing the design](https://github.com/zangman/de10-nano/wiki/Building-SoC-Design)
 
 ## My First SoC - Simple Hardware Adder
- * Introduction
- * Initial project setup
+ * [Introduction](https://github.com/zangman/de10-nano/wiki/Simple-Hardware-Adder:-Introduction)
+ * [Initial project setup](https://github.com/zangman/de10-nano/wiki/Simple-Hardware-Adder:-Initial-Project-Setup)
 
 ## Remnants
  * [Yocto Linux](https://github.com/zangman/de10-nano/wiki/Yocto-Linux)
