@@ -11,7 +11,7 @@
       - [Trim the HDL Code](#trim-the-hdl-code)
       - [Compile the design](#compile-the-design)
     - [Why are we doing this?](#why-are-we-doing-this)
-    - [Take a backup of this project](#take-a-backup-of-this-project)
+    - [Create a backup of this project](#create-a-backup-of-this-project)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
