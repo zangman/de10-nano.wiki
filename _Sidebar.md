@@ -21,5 +21,8 @@
  * [Configuring the Device Tree](https://github.com/zangman/de10-nano/wiki/Configuring-the-Device-Tree)
  * [Designing and Flashing the design](https://github.com/zangman/de10-nano/wiki/Building-SoC-Design)
 
+## SoC Projects (NEW)
+ * My First SoC - Simple Hardware Adder
+
 ## Remnants
  * [Yocto Linux](https://github.com/zangman/de10-nano/wiki/Yocto-Linux)
