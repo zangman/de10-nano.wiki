@@ -62,15 +62,15 @@ It should automatically upgrade your IP Cores to the current version.
 
 ##### Trim the System
 
-![](/home/ryder/myp/de10-nano.wiki/images/ghrd_original_layout.png)
+![](images/ghrd_original_layout.png)
 
 The first time you look at the GHRD design in platform designer, it looks very daunting. But not to worry, in this step we'll simplify it to make it easier to understand what is going on. First, we'll remove all the components that are not absolutely essential. And this means everything except `clk_0` and `hps_0`. So go ahead and right click and select `Remove` or just hit the `Del` key on each of them. When done, your design should look like this:
 
-![](/home/ryder/myp/de10-nano.wiki/images/ghrd_remove_all_peripherals.png)
+![](images/ghrd_remove_all_peripherals.png)
 
 Much better, but there's still too many features enabled in `hps_0`. Right click on it and select `Edit...`:
 
-![](/home/ryder/myp/de10-nano.wiki/images/ghrd_hps_initial.png)
+![](images/ghrd_hps_initial.png)
 
 Let's make the following changes. In the first tab `FPGA Interfaces` make the following changes:
 
@@ -86,14 +86,14 @@ Click on the next tab `Peripheral Pins` and make the following changes:
 
 1. Under there set every pin to `Unused`. We won't need any of the peripherals. It should look similar to this:
 
-   ![](/home/ryder/myp/de10-nano.wiki/images/ghrd_remove_all_peripherals2.png)
+   ![](images/ghrd_remove_all_peripherals2.png)
 
 2. Scroll down and under the `Peripherals Mux Table`, disable every GPIO button that is currently enabled. It should look as follows when done:
-   ![](/home/ryder/myp/de10-nano.wiki/images/ghrd_remove_all_peripherals3.png)
+   ![](images/ghrd_remove_all_peripherals3.png)
 
 Once done click on the `Finish` button at the bottom right. Your design should look as follows now:
 
-![](/home/ryder/myp/de10-nano.wiki/images/ghrd_all_peripherals_removed.png)
+![](images/ghrd_all_peripherals_removed.png)
 
 Ho ho! Much better! If you see a warning about `set_interface_assignment: hps_io doesn't exist`, it's safe to ignore it.
 
@@ -107,11 +107,11 @@ Now that we removed so many features from the design, there's a lot of verilog c
 
 Back in quartus, double-click the base design in hierarchy view to open the verilog file:
 
-![](/home/ryder/myp/de10-nano.wiki/images/quartus_base_design.png)
+![](images/quartus_base_design.png)
 
 In `Project Navigator` switch to `Files` and open the soc base design called `soc_system.v`:
 
-![](/home/ryder/myp/de10-nano.wiki/images/quartus_base_design2.png)
+![](images/quartus_base_design2.png)
 
 In the file `DE10_NANO_SoC_GHRD.v`, if you scroll down a bit, there is an instance of soc_system which includes a bunch of ports that are not needed anymore. There's also some IP for debouncing etc which are not needed anymore. We basically need to remove everything that's not of use.
 
