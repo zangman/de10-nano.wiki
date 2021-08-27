@@ -59,7 +59,7 @@ Complete the bridge configuration by wiring the signals as shown in the image be
 Things to take note:
 
 * All `clk` signals should be connected to the same `clk` which in our case is from `clk_0`
-* All `reset` signals are connected together and are driven by `hps_0`. Hence we have connected it to both `clk_0.clk_in_reset` as well as `mm_bridge_0.reset`.
+* All `reset` signals are connected together and are driven by `clk_0.clk_reset`.
 * `AXI Master` should connect to the `Avalon Memory Mapped Slave`. Hence we have connected `h2f_axi_master` to `s0`.
 * The `Avalon Memory Mapped Master` will be connected to the other slaves in our design i.e. `m0`.
 
@@ -93,7 +93,7 @@ Let's talk a little bit about the memory addressing. We want our components to b
 
 1. **Memory location of the bus**: We are using the heavyweight AXI HPS-to-FPGA bridge. From the Cyclone V spec manual, we know that the address for this begins at `0xC0000000`. This is not relevant to us just yet, but putting it here for completeness. Strictly speaking, the components in our design will be addressable from this location onwards.
 
-2. **Offset location of components**: Every component is available at a specific offset from the bus memory location. This is shown in the `Base` and `End`columns in platform designer. You can see that `mm_bridge_0` ranges from `0` to `0x3FF` i.e. a total of 1024 **_bytes_**. This is an important point, the addressing is done in **bytes**.
+2. **Offset location of components**: Every component is available at a specific offset from the bus memory location. This is shown in the `Base` and `End`columns in platform designer. You can see that `mm_bridge_0` ranges from `0` to `0x3FF` i.e. a total of 1024 **_bytes_**. This is an important point to remember, all the addressing is done in **bytes**.
 
    Remember that we have defined our input and output components as 64 bit or **8 byte** components. This means that we need to provide **8 bytes** for each of our exported signals which can be either written to or read from.
 
@@ -104,11 +104,13 @@ Let's talk a little bit about the memory addressing. We want our components to b
 
 #### Auto adjust address width
 
-One step I missed is to enable the option to automatically adjust the address width. If you right click on `mm_bridge_0` and click `Edit`, you'll see an option to automatically adjust the address width
+One step I missed is to enable the option to automatically adjust the address width. If you right click on `mm_bridge_0` and click `Edit`, you'll see an option to specify the address width. Currently it is set to 10 which is why the address for the pipeline bridge ranges from 0 to 1023 (`0x03FF`) i.e. the if the address width is `n`, then the address range is from 0 to `(2^n)-1`.
+
+However, we can enable an option to automatically determine the address width as shown below:
 
 ![](images/wiring_10.png)
 
-This automatically adjusts the address width depending on how many components we have connected. For me it selected 5. When I hit finish, the address `End` location is now `0x1F` or 31 as shown below. This is obtained as (2^address_width) - 1.
+This automatically adjusts the address width depending on how many components we have connected. For me it selected 5. When I hit finish, the address `End` location is now `0x1F` or 31 as shown below `((2^5) - 1)`.
 
 ![](images/wiring_11.png)
 
@@ -116,6 +118,8 @@ Note that the `End` addresses of our other components hasn't changed.
 
 ## Generate the HDL and Finish
 
-Now that we have all the components, let's click on the `Generate HDL...` button at the bottom right. This will generate the necessary HDL code for our design and add it to the project. Once it completes, hit `Finish` to close Platform Designer.
+Now that we have all the components, let's hit `Ctrl + s` to save and then click on the `Generate HDL...` button at the bottom right. This will generate the necessary HDL code for our design and add it to the project.
+
+Once it completes, hit `Finish` to close Platform Designer.
 
 Next we'll add our Simple Adder to our design and finish wiring everything.

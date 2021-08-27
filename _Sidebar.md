@@ -29,6 +29,7 @@
  * [Custom Avalon MM Components](https://github.com/zangman/de10-nano/wiki/Simple-Hardware-Adder:-Custom-Avalon-MM-Components)
  * [Wiring the Components](https://github.com/zangman/de10-nano/wiki/Simple-Hardware-Adder:-Wiring-the-components)
  * [Add the Simple Adder](https://github.com/zangman/de10-nano/wiki/Simple-Hardware-Adder:-Setting-up-the-Adder)
+ * [Writing the Software](https://github.com/zangman/de10-nano/wiki/Simple-Hardware-Adder:-Writing-the-Software)
 
 ## Remnants
  * [Yocto Linux](https://github.com/zangman/de10-nano/wiki/Yocto-Linux)
