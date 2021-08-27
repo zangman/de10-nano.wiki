@@ -173,12 +173,7 @@ Before we can start using any of the bridges, we'll need to enable them in the d
 cat /sys/class/fpga_bridge/*/state
 ```
 
-<<<<<<< HEAD
 If they're `disabled` or you get an error then go through the steps described [here](https://github.com/zangman/de10-nano/wiki/Configuring-the-Device-Tree) and verify that the bridges are all enabled as shown on the same page.
-=======
-If they're `disabled` or you get an error then go through the steps described [here](https://github.com/zangman/de10-nano/wiki/Configuring-the-Device-Tree) and verify that the bridges are all enabled as shown on the same page:
->>>>>>> efa8532e4f237878c60b68c09da21cef6995f144
-
 ## Flashing the design
 
 Now we can flash our design on the de10-nano. This has already been covered [here](https://github.com/zangman/de10-nano/wiki/Flash-FPGA-from-HPS-(running-Linux)) and [here](https://github.com/zangman/de10-nano/wiki/Flash-FPGA-On-Boot-Up), so I won't be going into it here. You can use either method to flash the FPGA.
