@@ -14,15 +14,15 @@
 
 ## Summary
 
-Here I will walk you through a high level summary of the Avalon Memory Map. I would recommend you go through the detailed reference to learn more about it and the link is in the references at the end.
+Here I will walk you through a high level summary of the Avalon Memory Map. I would recommend you go through the [detailed reference](https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/manual/mnl_avalon_spec.pdf) to learn more about it.
 
 ## Introduction to Buses
 
 Buses are fundamental to all digital electronic systems. They ensure that data is communicated from one module to another reliably. There are several popular Bus interfaces available to use these days and each of them have their pros and cons. Bus interfaces may also have different variations within them for specific functionalities. A few of the popular buses are:
 
- * AXI AMBA Bus Interface - Owned and developed by ARM, this is used wherever ARM architectures are used whether they be hard-core (HPS) or soft-core (Ex: NIOS). This is pretty common with Xilinx boards as well.
- * Avalon Bus Interface - This is owned by Altera/Intel and is what we'll use here as well. There are several variations of this bus (streaming, burst, etc), but we'll only be concerning ourselves with the Memory Map.
- * Wishbone Bus - This is an open source Bus that is quite popular as there are no licensing costs involved to use it.
+ * **AXI AMBA Bus Interface** - Owned and developed by ARM, this is used wherever ARM architectures are used whether they be hard-core (HPS) or soft-core (Ex: NIOS). This is pretty common with Xilinx boards as well.
+ * **Avalon Bus Interface** - This is owned by Altera/Intel and is what we'll use here as well. There are several variations of this bus (streaming, burst, etc), but we'll only be concerning ourselves with the Memory Map.
+ * **Wishbone Bus** - This is an open source Bus that is quite popular as there are no licensing costs involved to use it.
 
 ## Avalon Memory Map
 
@@ -45,6 +45,14 @@ There are 3 bridges available in the HPS:
 3. **Lightweight HPS-to-FPGA bridge** - The lightweight bridge should primarily be used for control ports (enable read, get status etc). Most of the examples you see online use the lightweight bridge. This only has 2MB of memory space available and is slower than the heavyweight bridge. It's main purpose is to take away the pressure from the heavyweight bridge for reads and writes that don't require low latency.
 
 In our case, we're going to use the heavyweight bridge because I had quite a bit of trouble getting it to work and there aren't too many examples online on this bridge.
+
+The details of these bridges is explained in more detail in the [Cyclone V Technical Reference](https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/hb/cyclone-v/cv_54001.pdf), here are a couple of screenshots:
+
+![](images/primer_1.png)
+
+![](images/software_1.png)
+
+
 
 ## Avalon Memory Map Interface
 

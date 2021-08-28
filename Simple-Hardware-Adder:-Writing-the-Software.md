@@ -401,22 +401,24 @@ If your program makes the de10-nano hang and unresponsive or it returns garbage 
 
 Unfortunately, this happens quite often and the bad news is, there is no easy way to debug these issues. The problem can be anywhere, so be prepared to spend a bit of time trying to fix this.
 
-1. Check the memory address locations and if you are reading and writing to them correctly.
+1. Check the memory address locations and if you are reading and writing to them correctly as shown in Platform Designer.
 
-2. Check in Platform Designer that you have 2 Parallel IO **_OUTPUT_** components for `a` and `b` of our Simple Adder and 1 Parallel IO **_INPUT_** component for the `sum`.
+2. Check that the `HPS-to-FPGA` bridge is enabled in Platform Designer for the HPS component and it is set to 64 bit.
 
-3. Re-check the wiring in the Platform Designer that the signals are connected correctly. There are multiple signals that are named similarly (`clk`, `clk_in` etc), so it's quite easy to make a mistake.
+3. Check in Platform Designer that you have 2 Parallel IO **_OUTPUT_** components for `a` and `b` of our Simple Adder and 1 Parallel IO **_INPUT_** component for the `sum`.
 
-4. Check that your base design actually instantiates the Simple Adder and is wired correctly i.e. `simple_adder myadder ( ... );`
+4. Re-check the wiring in the Platform Designer that the signals are connected correctly. There are multiple signals that are named similarly (`clk`, `clk_in` etc), so it's quite easy to make a mistake.
 
-5. Check that the bridge interfaces are `enabled` on your de10-nano by running the following command:
+5. Check that your base design actually instantiates the Simple Adder and is wired correctly i.e. `simple_adder myadder ( ... );`
+
+6. Check that the bridge interfaces are `enabled` on your de10-nano by running the following command:
 
    ```bash
    cat /sys/class/fpga_bridge/*/state
    ```
 
-6. Check the verilog and C code with the reference source code if there are any mistakes.
+7. Check the verilog and C code with the reference source code if there are any mistakes.
 
-7. Make sure the `MSEL` pins are all set to `ON` as described [here](https://github.com/zangman/de10-nano/wiki/Flash-FPGA-from-HPS-(running-Linux)#set-the-msel-pins).
+8. Make sure the `MSEL` pins are all set to `ON` as described [here](https://github.com/zangman/de10-nano/wiki/Flash-FPGA-from-HPS-(running-Linux)#set-the-msel-pins).
 
 If unable to find the problem, maybe it's better to just start over again. I've done this countless times and it is the price to pay for learning.
