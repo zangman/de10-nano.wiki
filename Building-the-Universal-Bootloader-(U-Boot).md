@@ -156,6 +156,8 @@ We're modifying this command to do two things:
  1. First, we check to see if a u-boot script file exists on the fat partition called `u-boot.scr`. If it does we load it into memory at `0x2000000` and then run it using the `source` command.
  1. If the script file is not found, then we check if the file `soc_system.rbf` exists on the fat partition. If it does then, we load the design named `soc_system.rbf` into memory address `0x2000000` and in the next step, copy `0x700000` bytes from the memory location `0x2000000` into the FPGA. I don't have much idea about these magic numbers, but I've identified these numbers by looking at [this article](https://rocketboards.org/foswiki/Documentation/EmbeddedLinuxBeginnerSGuide) (Section titled "Writing the boot script") and by looking up in the source code. My guess is this a standard memory location used when loading binaries and the number of bytes (0x700000 or ~7MB) is the size of the rbf. In my experience, I haven't seen the rbf file bigger than 6.7MB and I don't know how that happens.
 
+Having the check for `u-boot.scr` is helpful to override the default sequence of commands by creating a boot script image file `u-boot.scr` and saving it in the fat partition. This way we don't have to compile u-boot and burn it to the sd card every time we need some custom configuration. This may come in handy in the future.
+
 After making the changes, save the file and exit. Then commit it to the branch.
 
 ```bash
