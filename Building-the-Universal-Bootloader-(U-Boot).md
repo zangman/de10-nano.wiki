@@ -146,7 +146,8 @@ We will modify the variable `distro_bootcmd` to load the FPGA design from the FA
 
 #ifndef CONFIG_BOOTCOMMAND
 #define CONFIG_BOOTCOMMAND "run distro_bootcmd"
-#endif```
+#endif
+```
 
 Quick explanation of what we're doing here. `distro_bootcmd` sets up the u-boot sequence of commands and at the end launches the kernel with `run bootcm_${target}`.
 
