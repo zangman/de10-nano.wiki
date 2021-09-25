@@ -124,10 +124,17 @@ We will modify the variable `distro_bootcmd` to load the FPGA design from the FA
 ```bash
   BOOT_TARGET_DEVICES(BOOTENV_DEV)                                  \
   \
-  "distro_bootcmd=echo Programming FPGA; " \
-    "if fatload mmc 0:1 0x2000000 soc_system.rbf; then " \
+  "distro_bootcmd= " \
+    "if test -e mmc 0:1 u-boot.scr; then " \
+      "echo --- Found u-boot.scr ---; " \
+      "fatload mmc 0:1 0x2000000 u-boot.scr; " \
+      "source 0x2000000; " \
+    "elif test -e mmc 0:1 soc_system.rbf; then " \
       "echo --- Programming FPGA ---; " \
+      "fatload mmc 0:1 0x2000000 soc_system.rbf; " \
       "fpga load 0 0x2000000 0x700000; " \
+    "else " \
+      "echo u-boot.scr and soc_system.rbf not found in fat.; " \
     "fi; " \
     BOOTENV_SET_SCSI_NEED_INIT                      \
     BOOTENV_SET_NVME_NEED_INIT                                \
@@ -139,10 +146,14 @@ We will modify the variable `distro_bootcmd` to load the FPGA design from the FA
 
 #ifndef CONFIG_BOOTCOMMAND
 #define CONFIG_BOOTCOMMAND "run distro_bootcmd"
-#endif
-```
+#endif```
 
-Quick explanation of what we're doing here. `distro_bootcmd` sets up the commands for launching the kernel. We're modifying this command to first check if the file `soc_system.rbf` exists. If it does then, we load the design named `soc_system.rbf` into memory address `0x2000000` and in the next step, copy `0x700000` bytes from the memory location `0x2000000` into the FPGA. I don't have much idea about these magic numbers, but I've identified these numbers by looking at [this article](https://rocketboards.org/foswiki/Documentation/EmbeddedLinuxBeginnerSGuide) (Section titled "Writing the boot script") and by looking up in the source code.
+Quick explanation of what we're doing here. `distro_bootcmd` sets up the u-boot sequence of commands and at the end launches the kernel with `run bootcm_${target}`.
+
+We're modifying this command to do two things:
+
+ 1. First, we check to see if a u-boot script file exists on the fat partition called `u-boot.scr`. If it does we load it into memory at `0x2000000` and then run it using the `source` command.
+ 1. If the script file is not found, then we check if the file `soc_system.rbf` exists on the fat partition. If it does then, we load the design named `soc_system.rbf` into memory address `0x2000000` and in the next step, copy `0x700000` bytes from the memory location `0x2000000` into the FPGA. I don't have much idea about these magic numbers, but I've identified these numbers by looking at [this article](https://rocketboards.org/foswiki/Documentation/EmbeddedLinuxBeginnerSGuide) (Section titled "Writing the boot script") and by looking up in the source code. My guess is this a standard memory location used when loading binaries and the number of bytes (0x700000 or ~7MB) is the size of the rbf. In my experience, I haven't seen the rbf file bigger than 6.7MB and I don't know how that happens.
 
 After making the changes, save the file and exit. Then commit it to the branch.
 
