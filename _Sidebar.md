@@ -38,4 +38,4 @@
 ## Appendix
  * [Yocto Linux](https://github.com/zangman/de10-nano/wiki/Yocto-Linux)
  * [SSH Without Password](https://github.com/zangman/de10-nano/wiki/SSH-Without-Password)
- * [Creating a bootscript]()
+ * [Creating a bootscript](https://github.com/zangman/de10-nano/wiki/Creating-a-Bootscript)
