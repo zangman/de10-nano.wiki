@@ -1,3 +1,16 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+- [SSH without password (using keys)](#ssh-without-password-using-keys)
+  - [Summary](#summary)
+  - [Steps](#steps)
+    - [Create the public key on development machine](#create-the-public-key-on-development-machine)
+    - [Copy the public key to de10-nano](#copy-the-public-key-to-de10-nano)
+  - [References](#references)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # SSH without password (using keys)
 
 ## Summary
@@ -33,3 +46,8 @@ ssh-copy-id root@<de10-ip-address>
 ```
 
 Enter the password and that completes it!
+
+## References
+
+[linuxize.com - how to setup passwordless ssh login](https://linuxize.com/post/how-to-setup-passwordless-ssh-login/) - Most steps taken from here.
+
