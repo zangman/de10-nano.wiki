@@ -35,5 +35,5 @@
  * Introduction
  * Approach
 
-## Remnants
+## Appendix
  * [Yocto Linux](https://github.com/zangman/de10-nano/wiki/Yocto-Linux)
