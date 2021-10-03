@@ -17,11 +17,11 @@
 
 ## Summary
 
-If you need to run some additional commands at boot time, instead of updating `bootcmd` in u-boot sources and writing to sd card, it's easier to just create a script file and copy that to the fat partition.  The section on [Building U-Boot](https://github.com/zangman/de10-nano/wiki/Building-the-Universal-Bootloader-(U-Boot)#configure-u-boot-to-flash-fpga-automatically-at-boot-time) already shows how to modify `bootcmd` to check for a bootscript. Here we will create a simple bootscript that enables the required registers for access to SDRAM.
+If you need to run some additional commands at boot time, instead of updating `bootcmd` in u-boot sources and writing to sd card, it's easier to just create a script file and copy that to the fat partition. Here we will create a simple bootscript that enables the required registers for access to SDRAM.
 
 ## Pre-requisites
 
-You will require U-Boot sources available as described in the [Building U-Boot](https://github.com/zangman/de10-nano/wiki/Building-the-Universal-Bootloader-(U-Boot)#configure-u-boot-to-flash-fpga-automatically-at-boot-time) section.
+You will require U-Boot sources available as described in the [Building U-Boot](https://github.com/zangman/de10-nano/wiki/Building-the-Universal-Bootloader-(U-Boot)#configure-u-boot-to-flash-fpga-automatically-at-boot-time) section. [This section](https://github.com/zangman/de10-nano/wiki/Building-the-Universal-Bootloader-(U-Boot)#configure-u-boot-to-flash-fpga-automatically-at-boot-time) shows how to modify `bootcmd` to check for a bootscript and you will need to have followed the same/similar steps when setting up U-Boot for your device.
 
 ## Steps
 
