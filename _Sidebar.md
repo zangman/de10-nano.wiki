@@ -31,5 +31,9 @@
  * [Add the Simple Adder](https://github.com/zangman/de10-nano/wiki/Simple-Hardware-Adder:-Setting-up-the-Adder)
  * [Writing the Software](https://github.com/zangman/de10-nano/wiki/Simple-Hardware-Adder:-Writing-the-Software)
 
+## My Second SoC - SDRAM communication (WIP)
+ * Introduction
+ * Approach
+
 ## Remnants
  * [Yocto Linux](https://github.com/zangman/de10-nano/wiki/Yocto-Linux)
