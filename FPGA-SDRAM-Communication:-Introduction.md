@@ -15,4 +15,4 @@ And many more. I'll try to be as detailed as possible, but as always, if I've mi
 
 In the previous project, we used the HPS to FPGA bridge to share data from the HPS to the FPGA. While this works fine for many data transfers, it's not fast enough when dealing with video data. For that reading and writing to SDRAM will be much faster. The Cyclone V FPGA supports this and we'll be taking advantage of it.
 
-By the end of the project we will have a simple hardware adder, same as before but we'll write to SDRAM directly. Note that this is not a very likely usage of SDRAM, but this project is to introduce and demonstrate the basics.
+By the end of the project we will have a simple hardware adder, same as before but we'll write to SDRAM directly. Note that it is very unlikely that you would use the SDRAM in this way, but this allows us to keep the project simple so that the concepts make sense. This is a lot more complicated than appears at first glance.
