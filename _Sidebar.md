@@ -33,7 +33,7 @@
 
 ## FPGA - SDRAM Communication (WIP)
  * [Introduction](https://github.com/zangman/de10-nano/wiki/FPGA-SDRAM-Communication:-Introduction)
- * Approach
+ * [SDRAM Controller](https://github.com/zangman/de10-nano/wiki/FPGA-SDRAM-Communication:-SDRAM-Controller)
 
 ## Appendix
  * [Yocto Linux](https://github.com/zangman/de10-nano/wiki/Yocto-Linux)
