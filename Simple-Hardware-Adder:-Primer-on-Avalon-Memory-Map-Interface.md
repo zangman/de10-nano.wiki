@@ -21,7 +21,7 @@ Here I will walk you through a high level summary of the Avalon Memory Map. I wo
 Buses are fundamental to all digital electronic systems. They ensure that data is communicated from one module to another reliably. There are several popular Bus interfaces available to use these days and each of them have their pros and cons. Bus interfaces may also have different variations within them for specific functionalities. A few of the popular buses are:
 
  * **AXI AMBA Bus Interface** - Owned and developed by ARM, this is used wherever ARM architectures are used whether they be hard-core (HPS) or soft-core (Ex: NIOS). This is pretty common with Xilinx boards as well.
- * **Avalon Bus Interface** - This is owned by Altera/Intel and is what we'll use here as well. There are several variations of this bus (streaming, burst, etc), but we'll only be concerning ourselves with the Memory Map.
+ * **Avalon Bus Interface** - This is owned by Altera/Intel and is what we'll use here as well. There are several variations of this bus (streaming, burst, pipelined, etc), but we'll only be concerning ourselves with the most basic form of Memory Map with as few signals as we can get away with.
  * **Wishbone Bus** - This is an open source Bus that is quite popular as there are no licensing costs involved to use it.
 
 ## Avalon Memory Map
