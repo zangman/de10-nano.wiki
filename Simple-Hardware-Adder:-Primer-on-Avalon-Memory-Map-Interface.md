@@ -58,8 +58,8 @@ The details of these bridges is explained in more detail in the [Cyclone V Techn
 
 To write a module that interfaces the Avalon Memory Map, we should adhere to the standard protocol that is required for this. There are 2 kinds of protocols that you can make use depending on the flow of information:
 
-* Master
-* Slave
+* Host (Previously called Master)
+* Agent (Previously called Slave)
 
 In this project, we're going to write our own Slave modules which will work with a Master module IP that manages them. There are several options for ports that we can use for our modules, but for slave modules, pretty much all of them are optional. Some of them are:
 
