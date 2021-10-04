@@ -31,7 +31,7 @@ Another interesting thing to note is that the SDRAM controller allows upto 6 ind
 
 ## Approach - Custom Avalon MM Master
 
-For our basic requirement, we'll be writing our own Custom Avalon MM Master Component which will perform all the steps necessary to read from and write to the 1 GB SDRAM available on the de10-nano.
+For our basic requirement, we'll be writing our own Custom Avalon MM Master Component which will perform all the steps necessary to read from and write to the 1 GB SDRAM available on the de10-nano. We will talk more about this in the next section.
 
 ## References
 
