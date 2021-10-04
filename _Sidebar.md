@@ -32,7 +32,7 @@
  * [Writing the Software](https://github.com/zangman/de10-nano/wiki/Simple-Hardware-Adder:-Writing-the-Software)
 
 ## FPGA - SDRAM Communication (WIP)
- * Introduction
+ * [Introduction](https://github.com/zangman/de10-nano/wiki/FPGA-SDRAM-Communication:-Introduction)
  * Approach
 
 ## Appendix
