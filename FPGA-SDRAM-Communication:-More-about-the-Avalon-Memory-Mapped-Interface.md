@@ -66,7 +66,30 @@ The waveforms are explained below:
 
 On the surface, the only difference between a Pipelined transaction and a Basic transaction is the signal `readdatavalid`. But the presence of this signal changes the game.
 
+A Pipelined interface allows the host to separate the requests from the responses i.e. they can operate independently from each other. Let's look at the screenshot from the video below:
 
+![](images/avalon_mm_pipelined_read.png)
+
+* When the agent asserts `waitrequest`, the host should keep the `address` and the `read` signals constant.
+* When the agent de-asserts `waitrequest`, the host is free to keep the `read` signal high and provide additional addresses to the agent to respond with data.
+* The host doesn't have to wait for the agent to respond with the data for any of the addresses before requesting for more data. The host can make the requests and get the responses in parallel.
+* Whenever the agent has data to respond with, it asserts the `readdatavalid` signal and populates `readdata` until the next positive edge of `clk`, which is when the host should sample `readdata`.
+* Subsequent responses from the agent can be captured by the host in the same way i.e. with the `readdatavalid` signal going high. The data is returned in the same order in which the addresses are sent.
 
 ### Avalon MM Burst Read/Write
 
+Burst transactions build on the Pipelined transaction with the addition of the signal `burstcount`. The host uses this signal to inform the agent to return a specified number of data units or words. The size of each word is the size of `readdata`. So we can see how this is especially useful for memory requests such as SDRAM where I wish to fetch data in continuous memory locations starting from one address.
+
+Since Burst interfaces are Pipelined interfaces as well, the rest of the behaviour is exactly the same as a Pipelined interface. The only difference is that we provide only a single address value.
+
+Here is a screenshot from the video:
+
+![](images/avalon_mm_burst_read.png)
+
+We will use the Burst interface for our host component and this is explained in the next section.
+
+## References
+
+[Understanding Avalon MM Bursting](https://www.youtube.com/watch?v=8GAqT3nzHeQ) - Never mind the title. This video explains in fantastic detail how Avalon MM reads and writes happen and it does it in 5 minutes. Definitely worth watching.
+
+[Avalon Technical Spec](https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/manual/mnl_avalon_spec.pdf) - This is a handy reference for the technical specs of Avalon Bus. I had difficulty with the Avalon MM examples because I felt they were more complex than they needed to me and made it difficult to understand. The video above is what made everything clear to me. Still this reference is useful to know what the different signals are and how they are used.
