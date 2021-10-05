@@ -277,7 +277,7 @@ Unfortunately, simulation and verification is a full blown topic in itself and I
 
 A better way I believe is to use the [Avalon Bus Functional Models IP](https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/ug/ug_avalon_verification_ip.pdf) to test and verify that your component is indeed behaving the way it's supposed to. But I spent a few days trying to understand this and get it to work and I couldn't make head or tail of it. I abandoned it to just get this project completed.
 
-I am not an expert at Verilator, but just in case someone finds it useful, sharing the full source code of my simulation program here:
+I am not an expert at Verilator, but just in case someone finds it useful, sharing the full source code of my simulation program below. If you are interested in learning more, I have found [Dan's tutorials at ZipCPU](https://zipcpu.com/tutorial/) very very helpful when I was starting out:
 
 ```C++
 #include "Vavalon_sdr.h"
