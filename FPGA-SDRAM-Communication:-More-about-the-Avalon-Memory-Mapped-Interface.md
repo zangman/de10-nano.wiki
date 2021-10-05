@@ -7,6 +7,7 @@
   - [Basic Avalon MM Read/Write](#basic-avalon-mm-readwrite)
   - [Avalon MM Pipelined Read/Write](#avalon-mm-pipelined-readwrite)
   - [Avalon MM Burst Read/Write](#avalon-mm-burst-readwrite)
+- [Avalon MM Bidirectional Port Signals for SDRAM Controller](#avalon-mm-bidirectional-port-signals-for-sdram-controller)
 - [References](#references)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -99,10 +100,28 @@ Here is a screenshot from the video:
 
 ![](images/avalon_mm_burst_read.png)
 
-We will use the Burst interface for our host component and this is explained in the next section.
+We will use the Burst interface for our host component.
+
+## Avalon MM Bidirectional Port Signals for SDRAM Controller
+
+The image below is taken from the [Cyclone V Technical Reference Manual](https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/hb/cyclone-v/cv_54001.pdf) which shows all the ports that we need to consider when putting together our host component:
+
+![](images/avalon_mm_signals.png)
+
+It includes all the signals required for the Burst interface and one additional signal - `byteenable`. This signal is used to let the agent know which 8 bits of the read/write data the host is interested in reading or writing to.
+
+So if `readdata` is 256 bits wide, `byteenable` will require 256/8 = 32 bits. If we are only interested in the first 8 bits of the data returned by the agent, then the host sets `byteenable` to `32'h0000_0001`.
+
+Screenshot below taken from the [Avalon Technical Spec](https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/manual/mnl_avalon_spec.pdf): 
+
+![](images/byteenable.png)
+
+With this understanding under our belt, we can now proceed to building our Host component.
 
 ## References
 
 [Understanding Avalon MM Bursting](https://www.youtube.com/watch?v=8GAqT3nzHeQ) - Never mind the title. This video explains in fantastic detail how Avalon MM reads and writes happen and it does it in 5 minutes. Definitely worth watching.
 
 [Avalon Technical Spec](https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/manual/mnl_avalon_spec.pdf) - This is a handy reference for the technical specs of Avalon Bus. I had difficulty with the Avalon MM examples because I felt they were more complex than they needed to me and made it difficult to understand. The video above is what made everything clear to me. Still this reference is useful to know what the different signals are and how they are used.
+
+[Cyclone V HPS Technical Reference Manual](https://www.intel.com/content/dam/www/programmable/us/en/pdfs/literature/hb/cyclone-v/cv_54001.pdf) - The SDRAM Controller section in this doc has details about the Avalon MM Ports and about the various features of the controller itself.
