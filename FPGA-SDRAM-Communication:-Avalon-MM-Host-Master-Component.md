@@ -407,3 +407,5 @@ int main(int argc, char **argv, char **env) {
 ## References
 
 [Finite State Machines in Verilog](https://inst.eecs.berkeley.edu/~cs150/sp12/resources/FSM.pdf) - Excellent article that explains state machines in great detail.
+
+[ZipCPU Tutorials](https://zipcpu.com/tutorial/) - Excellent tutorials for beginners especially on verilator.
