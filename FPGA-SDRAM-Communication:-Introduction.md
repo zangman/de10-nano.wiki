@@ -6,7 +6,6 @@ In this project, we'll up the game quite a bit and introduce several new concept
 
 * Avalon MM Burst transactions
 * Custom Avalon Memory Mapped (MM) Master Component
-* Simulating using [Verilator](https://www.veripool.org/verilator/)
 * HPS hardware register modifications
 
 And many more. I'll try to be as detailed as possible, but as always, if I've missed anything please raise an [issue](https://github.com/zangman/de10-nano/issues) and I'll try to address it.
