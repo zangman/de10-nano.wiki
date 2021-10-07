@@ -35,7 +35,7 @@
  * [Introduction](https://github.com/zangman/de10-nano/wiki/FPGA-SDRAM-Communication:-Introduction)
  * [SDRAM Controller](https://github.com/zangman/de10-nano/wiki/FPGA-SDRAM-Communication:-SDRAM-Controller)
  * [More on Avalon MM](https://github.com/zangman/de10-nano/wiki/FPGA-SDRAM-Communication:-More-about-the-Avalon-Memory-Mapped-Interface)
- * [Avalon MM Host/Master - Stage 1](https://github.com/zangman/de10-nano/wiki/FPGA-SDRAM-Communication:-Avalon-MM-Host-Master-Component)
+ * [Avalon MM Host/Master - 1.1](https://github.com/zangman/de10-nano/wiki/FPGA-SDRAM-Communication:-Avalon-MM-Host-Master-Component)
 
 ## Appendix
  * [Yocto Linux](https://github.com/zangman/de10-nano/wiki/Yocto-Linux)
