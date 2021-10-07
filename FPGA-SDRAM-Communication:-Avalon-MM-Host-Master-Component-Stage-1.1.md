@@ -27,16 +27,6 @@ For a beginner, this is quite complicated. So, to make it easier to follow, I've
 
 ## Stage 1 - Read a single byte from SDRAM
 
-### User Experience
-
-The end user experience in the first stage should be as follows:
-
- 1. User boots up the device and logs into Linux on the HPS.
- 1. User writes software which populates a number in a specific memory address which corresponds to the SDRAM.
- 1. User then signals to the Avalon host component that the address is ready to be used.
- 1. Host component then initiates the read transaction and makes the number available in the signal `out_data`.
- 1. This signal is then wired to the LEDs on the de10-nano to confirm that the data has been received successfully.
-
 ### State Machine
 
 From the section on the [Avalon MM Read and Write interfaces](https://github.com/zangman/de10-nano/wiki/FPGA-SDRAM-Communication:-More-about-the-Avalon-Memory-Mapped-Interface#avalon-mm-bidirectional-port-signals-for-sdram-controller), it is quite obvious that we need to implement a state machine. For a read transaction, I can think of three different states:
