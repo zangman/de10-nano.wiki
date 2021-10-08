@@ -27,7 +27,7 @@ Make a copy of the template first:
 
 ```bash
 cd $DEWD
-cp -r ghrd_barebones_template ghrd_sdram_stage1
+cp -r ghrd_barebones_template ghrd_sdram
 ```
 
 Now fire up Quartus and open the new project. First thing to do is open up Platform Designer, this can be done by going to `Tools > Platform designer` and open `soc_system.qsys`.
