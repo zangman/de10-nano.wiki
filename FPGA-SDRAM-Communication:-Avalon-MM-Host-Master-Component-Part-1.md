@@ -19,15 +19,9 @@
 
 Here we'll go through the steps of designing our Avalon MM Host (Master) Component in SystemVerilog which interfaces with the SDRAM Controller. We'll begin with a simple component that reads a byte from SDRAM and makes it available externally.
 
-For a beginner, this is quite complicated. So, to make it easier to follow, I've broken it down into several stages. These are listed below:
+For a beginner, this is quite complicated. So, to make it easier to follow, I've broken it down into separate parts.
 
-1. Stage 1 - Read a single byte from SDRAM.
-2. Stage 2 - Read several bytes from SDRAM in a burst.
-3. Stage 3 - Write a single byte to SDRAM.
-
-## Stage 1 - Read a single byte from SDRAM
-
-### State Machine
+## State Machine
 
 From the section on the [Avalon MM Read and Write interfaces](https://github.com/zangman/de10-nano/wiki/FPGA-SDRAM-Communication:-More-about-the-Avalon-Memory-Mapped-Interface#avalon-mm-bidirectional-port-signals-for-sdram-controller), it is quite obvious that we need to implement a state machine. For a read transaction, I can think of three different states:
 
@@ -41,7 +35,7 @@ Based on this information, I put together this rough diagram for the state machi
 
 ![](images/state_machine.png)
 
-### Signals
+## Signals
 
 Let's start putting together the signals for our component. We'll need all the signals that are used for a burst read and write interface and the additional `byteenable` signal.
 
@@ -72,7 +66,7 @@ module avalon_sdr (
 );
 ```
 
-### State Changes
+## State Changes
 
 We'll create `localparam`s to hold the state definitions. Since we only have three states, 2 bits are sufficient to hold the state value.
 
@@ -123,7 +117,7 @@ always_comb begin
 end
 ```
 
-### Populating Control Values
+## Populating Control Values
 
 We'll define another combinational block where we declare the various control values of the host i.e. `address`, `read`, `byteenable`, `burstcount`. As per the specifications, we need to keep asserting all these values for as long as the agent asserts `waitrequest` or for a minimum of one clock cycle. Which is why, we populate these values in `READ_START` and set them to `0` in all other states.
 
@@ -151,7 +145,7 @@ always_comb begin
 end
 ```
 
-### Retain the last read value
+## Retain the last read value
 
 We want to retain the last read value until we read again. This is done by assigning to `out_data` in a synchronous block. We only populate it when the `readdatavalid` signal is asserted:
 
@@ -173,7 +167,7 @@ always_ff @(posedge clk) begin
 end
 ```
 
-### Full code
+## Full code
 
 The entire code for our host component is given below:
 
@@ -271,7 +265,7 @@ end
 endmodule
 ```
 
-### Simulation and Verification
+## Simulation and Verification
 
 Unfortunately, simulation and verification is a full blown topic in itself and I don't think I can do justice to it. I am woefully inexperienced in them and to get the component above working, all I could do was simulate the signals of the agent that this component would interact with in [Verilator](https://www.veripool.org/verilator/) and see if the waveforms were behaving as I'd expect them to. Since at the time of designing this component, I wasn't sure of how the bus behaves, this was a lot of trial and error and it took several days to get this component finally working.
 
