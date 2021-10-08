@@ -3,14 +3,13 @@
 **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
 - [Summary](#summary)
-- [Stage 1 - Read a single byte from SDRAM](#stage-1---read-a-single-byte-from-sdram)
-  - [State Machine](#state-machine)
-  - [Signals](#signals)
-  - [State Changes](#state-changes)
-  - [Populating Control Values](#populating-control-values)
-  - [Retain the last read value](#retain-the-last-read-value)
-  - [Full code](#full-code)
-  - [Simulation and Verification](#simulation-and-verification)
+- [State Machine](#state-machine)
+- [Signals](#signals)
+- [State Changes](#state-changes)
+- [Populating Control Values](#populating-control-values)
+- [Retain the last read value](#retain-the-last-read-value)
+- [Full code](#full-code)
+- [Simulation and Verification](#simulation-and-verification)
 - [References](#references)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->

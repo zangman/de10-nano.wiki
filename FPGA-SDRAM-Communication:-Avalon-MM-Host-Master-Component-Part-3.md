@@ -6,6 +6,7 @@
 - [Allocate SDRAM Memory](#allocate-sdram-memory)
 - [Set the HPS registers to enable SDRAM access](#set-the-hps-registers-to-enable-sdram-access)
 - [Trying out our design](#trying-out-our-design)
+- [References](#references)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
