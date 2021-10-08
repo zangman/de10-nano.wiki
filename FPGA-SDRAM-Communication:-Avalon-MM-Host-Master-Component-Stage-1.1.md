@@ -3,7 +3,7 @@
 **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
 - [Summary](#summary)
-- [Stage 1  - Read a single byte from SDRAM](#stage-1----read-a-single-byte-from-sdram)
+- [Stage 1 - Read a single byte from SDRAM](#stage-1---read-a-single-byte-from-sdram)
   - [State Machine](#state-machine)
   - [Signals](#signals)
   - [State Changes](#state-changes)

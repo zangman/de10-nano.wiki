@@ -8,6 +8,8 @@
   - [New component - Avalon Control](#new-component---avalon-control)
   - [New component Avalon SDR](#new-component-avalon-sdr)
   - [Wiring the components](#wiring-the-components)
+  - [Connecting the LEDs](#connecting-the-leds)
+  - [Convert to rbf](#convert-to-rbf)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
