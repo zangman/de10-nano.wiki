@@ -119,6 +119,8 @@ What we need to do is:
 
 This needs to be done only once when powering it up for the first time. You can then proceed to flash any new designs [without rebooting](https://github.com/zangman/de10-nano/wiki/Flash-FPGA-from-HPS-(running-Linux)) even for designs that access the SDRAM. But if you power down the device (not reboot), you will need to go through the steps again.
 
+To avoid doing this repeatedly, you can [create a bootscript](https://github.com/zangman/de10-nano/wiki/Creating-a-Bootscript) which will make it less tedious.
+
 ## Trying out our design
 
 Normally we would write a C program as shown here and use `mmap` to write to device memory. However, I recently discovered a [busybox devmem](https://github.com/brgl/busybox/blob/master/miscutils/devmem.c) which will help us test without writing a program, directly from the linux commandline.
