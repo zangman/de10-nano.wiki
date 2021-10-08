@@ -31,7 +31,7 @@
  * [Add the Simple Adder](https://github.com/zangman/de10-nano/wiki/Simple-Hardware-Adder:-Setting-up-the-Adder)
  * [Writing the Software](https://github.com/zangman/de10-nano/wiki/Simple-Hardware-Adder:-Writing-the-Software)
 
-## FPGA - SDRAM Communication (WIP)
+## FPGA - SDRAM Communication
  * [Introduction](https://github.com/zangman/de10-nano/wiki/FPGA-SDRAM-Communication:-Introduction)
  * [SDRAM Controller](https://github.com/zangman/de10-nano/wiki/FPGA-SDRAM-Communication:-SDRAM-Controller)
  * [More on Avalon MM](https://github.com/zangman/de10-nano/wiki/FPGA-SDRAM-Communication:-More-about-the-Avalon-Memory-Mapped-Interface)
