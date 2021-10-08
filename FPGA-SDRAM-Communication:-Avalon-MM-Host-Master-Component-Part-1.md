@@ -42,7 +42,7 @@ We also need an input signal `do_read` which tells the component to start the re
 
 Prefixing `avm_m0` for all the Avalon MM signals makes it easier for Platform Designer to interpret these and saves a bit of time when creating the component.
 
-We're going to ignore the write signals for this stage and use them at a later point.
+We're going to ignore the write signals in this project. But the approach to use them should be similar to reading.
 
 ```verilog
 module avalon_sdr (
