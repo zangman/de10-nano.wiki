@@ -80,7 +80,14 @@ cd qemu-arm-static
 makepkg -si
 ```
 
-Also, when creating the rootfs directory, it needs to be done from a folder which is owned by root.
+Also, when creating the rootfs directory, it needs to be done from a folder which is owned by root:
+
+```bash
+sudo mkdir -p /var/tmp/rootfs
+cd /var/tmp
+```
+
+And proceed with the same steps as above to create the rootfs.
 
 ## Configuration
 
