@@ -64,6 +64,24 @@ Once in the `chroot`-ed environment, we can kick off the second stage of `deboot
 
 This will take about 5 minutes to complete.
 
+## NOTE - Manjaro/Arch
+
+If your development machine is running Manjaro/Arch linux then the following commands are needed:
+
+```bash
+# Install debootstrap.
+sudo pacman -S debootstrap
+
+# Install qemu-arm-static. Note that qemu-arm won't work and we need
+# qemu-arm-static.
+cd /tmp
+git clone https://aur.archlinux.org/qemu-arm-static.git
+cd qemu-arm-static
+makepkg -si
+```
+
+Also, when creating the rootfs directory, it needs to be done from a folder which is owned by root.
+
 ## Configuration
 
 While still in the `chroot` environment, let's do some setup so that our rootfs is more convenient to use.
