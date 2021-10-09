@@ -6,6 +6,7 @@
 - [Debootstrap and QEMU](#debootstrap-and-qemu)
 - [First Stage](#first-stage)
 - [Second Stage](#second-stage)
+- [NOTE - Manjaro/Arch](#note---manjaroarch)
 - [Configuration](#configuration)
 - [(Optional) Setup WIFI](#optional-setup-wifi)
 - [Clean up](#clean-up)
