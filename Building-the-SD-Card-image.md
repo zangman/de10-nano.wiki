@@ -51,6 +51,7 @@ Let's create an image file of 1GB in size. Adjust the `bs` parameter if you want
 # Create an image file of 1GB in size.
 sudo dd if=/dev/zero of=sdcard.img bs=1G count=1
 ```
+> Note: For larger images, there are several more practical options available now instead of `dd` (such as `fallocate`). I refer you to [this stackoverflow question](https://stackoverflow.com/questions/257844/quickly-create-a-large-file-on-a-linux-system).
 
 Let's make it visible as a device. This will enable us to treat this file as a disk drive so we can work with it.
 
