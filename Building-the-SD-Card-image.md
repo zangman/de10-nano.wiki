@@ -393,6 +393,8 @@ sudo dd if=sdcard.img of=/dev/sdb bs=64K status=progress
 
 ##### Note: Writing to a used SD Card
 
+This is taken from [this stack exchange link](https://raspberrypi.stackexchange.com/a/108628).
+
 If we are writing to an SD card that was already written to with an image file before, we need to delete all the partitions on the sd card before writing to it again.
 
 To do this, we can use fdisk as follows:
