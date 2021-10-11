@@ -391,6 +391,47 @@ lsblk
 sudo dd if=sdcard.img of=/dev/sdb bs=64K status=progress
 ```
 
+##### Note: Writing to a used SD Card
+
+If we are writing to an SD card that was already written to with an image file before, we need to delete all the partitions on the sd card before writing to it again.
+
+To do this, we can use fdisk as follows:
+
+ 1. d `enter`
+ 1. `enter`
+ 1. d `enter`
+ 1. `enter`
+ 1. d `enter`
+ 1. `enter`
+ 1. w `enter`
+
+Example output below:
+
+```bash
+Command (m for help): d                                                                    
+Partition number (1-3, default 3):                                                         
+                                             
+Partition 3 has been deleted.        
+                                                                                           
+Command (m for help): d                                                                    
+Partition number (1,2, default 2):           
+                                                                                           
+Partition 2 has been deleted.                                                              
+                                                                                           
+Command (m for help): d                                                                    
+Selected partition 1                                                                       
+Partition 1 has been deleted.                                                              
+
+Command (m for help): d     
+No partition is defined yet!                                                               
+                                                                                           
+Command (m for help): w
+
+The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Syncing disks.
+```
+
 #### Writing in Windows
 
 If, like me, your SD Card reader is attached to your laptop and not available as a USB device to access through virtualbox, you will need to transfer the file to windows and then use [Rufus](https://rufus.ie/) to write to the SD Card.
