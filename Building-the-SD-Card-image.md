@@ -397,13 +397,13 @@ If we are writing to an SD card that was already written to with an image file b
 
 To do this, we can use fdisk as follows:
 
- 1. d `enter`
+ 1. `d`, `enter`
  1. `enter`
- 1. d `enter`
+ 1. `d`, `enter`
  1. `enter`
- 1. d `enter`
+ 1. `d`, `enter`
  1. `enter`
- 1. w `enter`
+ 1. `w`, `enter`
 
 Example output below:
 
@@ -431,6 +431,7 @@ The partition table has been altered.
 Calling ioctl() to re-read partition table.
 Syncing disks.
 ```
+After this, we can run the `dd` command as shown above.
 
 #### Writing in Windows
 
