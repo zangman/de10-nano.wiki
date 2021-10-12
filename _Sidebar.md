@@ -9,7 +9,9 @@
  * [The Basics](https://github.com/zangman/de10-nano/wiki/Building-Embedded-Linux)
  * [Building the Universal Bootloader (U-Boot)](https://github.com/zangman/de10-nano/wiki/Building-the-Universal-Bootloader-(U-Boot))
  * [Building the Kernel](https://github.com/zangman/de10-nano/wiki/Building-the-Kernel)
- * [Building the Debian RootFS](https://github.com/zangman/de10-nano/wiki/Debian-Root-File-System)
+ *  RootFS - Choose one:
+   * [Building Debian RootFS](https://github.com/zangman/de10-nano/wiki/Debian-Root-File-System)
+   * [Building Archlinux ARM RootFS](https://github.com/zangman/de10-nano/wiki/Archlinux-ARM-Root-File-System)
  * [Creating the SD Card Image](https://github.com/zangman/de10-nano/wiki/Building-the-SD-Card-image)
  * [(Optional) Setting up WIFI](https://github.com/zangman/de10-nano/wiki/%5BOptional%5D-Setting-up-Wifi)
 
