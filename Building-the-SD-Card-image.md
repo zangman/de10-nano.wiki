@@ -29,7 +29,7 @@
 
 ## Summary
 
-Before reading this, you should have completed the sections on building the bootloader, the kernel, rootfs and the device tree. Your hard work has paid off and we're almost at the finish line! We now have all the parts needed to create our own Embedded Linux distro for the DE10-Nano.
+Before reading this, you should have completed the sections on building the bootloader, the kernel, rootfs (for debian) and the device tree. Your hard work has paid off and we're almost at the finish line! We now have all the parts needed to create our own Embedded Linux distro for the DE10-Nano.
 
 There are several ways to build a bootable image. Rocketboards has a [python script](https://rocketboards.org/foswiki/Documentation/BuildingBootloader#Cyclone_V_SoC_45_Boot_from_SD_Card) that automatically creates one for you.
 
