@@ -214,13 +214,11 @@ pacman -S uboot-tools
 
 #### (Optional) Install wireless tools for wifi dongle
 
-Detailed steps are available for [wireless](https://wiki.archlinux.org/title/Network_configuration/Wireless) and [netctl](https://wiki.archlinux.org/title/Netctl) but the following is what worked for my dongle:
+Detailed steps are available for [wireless](https://wiki.archlinux.org/title/Network_configuration/Wireless) and [netctl](https://wiki.archlinux.org/title/Netctl) but the following is what worked for my dongle (I assume everyone uses WPA2 encryption nowadays. If you use something different, refer to the wireless page).
 
 ```bash
-pacman -S wireless_tools
-
 # Netctl is needed for WPA.
-pacman -S netctl
+pacman -S wireless_tools netctl wpa_supplicant
 
 # Copy the relevant example.
 cp /etc/netctl/examples/wireless-wpa /etc/netctl
