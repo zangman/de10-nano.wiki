@@ -219,6 +219,9 @@ pacman -S ntp
 
 # Start on boot.
 systemctl enable ntpd.service
+
+# Set timezone.
+timedatectl set-timezone America/Los_Angeles
 ```
 
 
