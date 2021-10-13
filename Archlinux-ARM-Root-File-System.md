@@ -19,6 +19,7 @@
     - [Enable serial console](#enable-serial-console)
     - [Enable root login over ssh](#enable-root-login-over-ssh)
     - [uboot-tools](#uboot-tools)
+    - [NTP - sync correct time](#ntp---sync-correct-time)
     - [(Optional) Install wireless tools for wifi dongle](#optional-install-wireless-tools-for-wifi-dongle)
   - [Finishing up](#finishing-up)
 
