@@ -212,6 +212,17 @@ Includes useful tools such as `mkimage`:
 pacman -S uboot-tools
 ```
 
+#### NTP - sync correct time
+
+```bash
+pacman -S ntp
+
+# Start on boot.
+systemctl enable ntpd.service
+```
+
+
+
 #### (Optional) Install wireless tools for wifi dongle
 
 Detailed steps are available for [wireless](https://wiki.archlinux.org/title/Network_configuration/Wireless) and [netctl](https://wiki.archlinux.org/title/Netctl) but the following is what worked for my dongle (I assume everyone uses WPA2 encryption nowadays. If you use something different, refer to the wireless page).
