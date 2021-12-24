@@ -20,6 +20,7 @@
     - [Enable root login over ssh](#enable-root-login-over-ssh)
     - [uboot-tools](#uboot-tools)
     - [NTP - sync correct time](#ntp---sync-correct-time)
+    - [Speed up SSH connections](#speed-up-ssh-connections)
     - [(Optional) Install wireless tools for wifi dongle](#optional-install-wireless-tools-for-wifi-dongle)
   - [Finishing up](#finishing-up)
 
@@ -224,8 +225,9 @@ systemctl enable ntpd.service
 # Set timezone.
 timedatectl set-timezone America/Los_Angeles
 ```
+#### Speed up SSH connections
 
-
+For some reason it takes about 20 seconds to login everytime I ssh. After a lot of searching, tracked it down to [this issue](https://serverfault.com/a/792494). What worked for me was to set `UsePAM no` in `/etc/ssh/sshd_config`. I don't know the repercussions of doing this, but for now this works great.
 
 #### (Optional) Install wireless tools for wifi dongle
 
