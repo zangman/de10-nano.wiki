@@ -7,6 +7,7 @@
   - [Important: Storage space](#important-storage-space)
   - [Setting up sudo](#setting-up-sudo)
 - [Quartus Download and Install](#quartus-download-and-install)
+  - [[Optional] Access JTAG as normal user](#optional-access-jtag-as-normal-user)
 - [Working Directory](#working-directory)
 - [ARM Compiler](#arm-compiler)
   - [Get a suitable ARM compiler](#get-a-suitable-arm-compiler)
@@ -92,6 +93,54 @@ echo "export PATH=$HOME/intelFPGA_lite/20.1/embedded:\$PATH" >> ~/.bash_aliases
 ```
 
 
+
+### [Optional] Access JTAG as normal user
+
+If you want to program the de10-nano as a simple FPGA, you will need to use the JTAG programmer present on the board and set the MSEL pins as follows:
+
+1-ON
+
+2-OFF
+
+3-ON
+
+4-ON
+
+5-OFF
+
+In [Manjaro linux](https://manjaro.org/) the JTAG programmer on the de10-nano is not accessible as a normal user. This makes it a bit annoying to program the device when working with quartus.
+
+One option is to just `sudo` the command line `quartus_pgm` to program your device. The syntax and example command to do this is as follows:
+
+```bash
+sudo quartus_pgm -m JTAG -o "p;/home/mango/fpga/de10-nano-30-sep-21/blink/output_files/blink.sof@2"
+```
+
+But if you'd like to use the Programmer available in the Tools menu in Quartus, then you need to change the permissions for the usb device to be accessible to everyone.
+
+After connecting the cable to your machine, run `lsusb` to list all the usb devices:
+
+```bash
+~ > lsusb
+...
+Bus 001 Device 013: ID 09fb:6810 Altera 
+...
+~ >
+```
+
+We need to set up a udev rule for this as follows. Create a new file as follows:
+
+```bash
+sudo vim /etc/udev/rules.d/45-altera.rules
+```
+
+Paste the following after replacing the values correspondingly from `lsusb`:
+
+```bash
+SUBSYSTEM=="usb", ATTR{idVendor}=="09fb", ATTR{idProduct}=="6010", MODE="0666", GROUP="users"
+```
+
+Save the file and exit. Restart your machine and the device should now be accessible to all users.
 
 This completes the Quartus section of the setup.
 
