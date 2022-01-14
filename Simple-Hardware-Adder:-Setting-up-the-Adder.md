@@ -106,10 +106,10 @@ simple_adder my_adder(
 //  Structural coding
 //=======================================================
 soc_system u0(
-			   // Adder
-			   .adder_a_export(adder_a_export),
-			   .adder_b_export(adder_b_export),
-			   .adder_sum_export(adder_sum_export),
+               // Adder
+		  .adder_a_export(adder_a_export),
+		  .adder_b_export(adder_b_export),
+		  .adder_sum_export(adder_sum_export),
                //Clock&Reset
                .clk_clk(FPGA_CLK1_50),                                      //                            clk.clk
                .reset_reset_n(hps_fpga_reset_n),                            //                          reset.reset_n
@@ -129,8 +129,8 @@ soc_system u0(
                .memory_mem_dqs_n(HPS_DDR3_DQS_N),                           //                               .mem_dqs_n
                .memory_mem_odt(HPS_DDR3_ODT),                               //                               .mem_odt
                .memory_mem_dm(HPS_DDR3_DM),                                 //                               .mem_dm
-               .memory_oct_rzqin(HPS_DDR3_RZQ)                              //                               .oct_rzqin
-              
+               .memory_oct_rzqin(HPS_DDR3_RZQ),                             //                               .oct_rzqin
+               .hps_0_h2f_reset_reset_n(hps_fpga_reset_n)                   //                               .hps_0_h2f_reset.reset_n
       
            );
 
